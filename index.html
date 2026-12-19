@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gloups !</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1016; --bg2:#111720; --panel:#151c26; --panel2:#1b2430; --line:#28323f; --line2:#364253;
+  --ink:#e3e7ed; --muted:#8c97a7; --dim:#5d6878;
+  --accent:#f0a33a; --signal:#5bc0d3; --gl:#9a6ad6; --danger:#e5484d; --ok:#4fb07f;
+  --font:'Barlow',system-ui,sans-serif; --cond:'Barlow Condensed','Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% -20%,#18212e 0%,transparent 60%),var(--bg);background-attachment:fixed}
+button{font-family:var(--font);font-size:16px;font-weight:600;border:1px solid var(--line2);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer;
+  background:var(--panel2);color:var(--ink);transition:background .12s,border-color .12s}
+button:hover{border-color:#4a586c}
+button:active{background:#222d3b}
+button:disabled{opacity:.35;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1d1407}
+button.primary:hover{background:#f5b354}
+button.warn{background:transparent;color:var(--muted)}
+button.small{font-size:14.5px;min-height:38px;padding:6px 11px}
+
+#app{display:grid;height:100dvh;grid-template-columns:1fr 316px;grid-template-rows:auto 1fr auto;
+  grid-template-areas:"head head" "board side" "cards side";gap:10px;padding:10px 12px}
+header{grid-area:head;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+h1{margin:0;font-family:var(--cond);font-size:28px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ink)}
+h1 span{color:var(--gl)}
+#info{font-size:15px;color:var(--muted);font-family:var(--cond);letter-spacing:.6px;text-transform:uppercase}
+#info b{color:var(--ink);font-weight:600}
+#gauge{display:flex;align-items:center;gap:3px;margin-left:auto}
+#gauge .lbl{font-family:var(--cond);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-right:8px}
+#gauge .slot{width:13px;height:22px;border-radius:2px;background:#1d2530;border:1px solid #2b3542}
+#gauge .slot.on{background:var(--gl);border-color:#b791e6}
+#gauge .num{font-family:var(--cond);font-size:16px;margin-left:8px;color:var(--ink);font-variant-numeric:tabular-nums}
+#gauge.hot .slot.on{background:var(--danger);border-color:#f07a7d}
+.menu{display:flex;gap:8px}
+#board{grid-area:board;min-height:0;display:flex;align-items:center;justify-content:center}
+#station{width:100%;height:100%;max-height:100%;touch-action:manipulation;user-select:none}
+#side{grid-area:side;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+#cards{grid-area:cards;display:flex;gap:10px;justify-content:center;align-items:stretch;overflow-x:auto;padding:2px 2px 4px}
+
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+#prompt{font-size:16px;line-height:1.4}
+#prompt b{color:#fff;font-weight:600}
+#prompt .who{font-weight:700}
+#prompt .hint{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+#prompt .ev{display:block;font-size:14px;color:#e9a4a6;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#actions{display:flex;flex-wrap:wrap;gap:6px}
+#actions:empty{display:none}
+#actions .steps{width:100%;font-family:var(--cond);font-size:15px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+#crew{display:flex;flex-direction:column;gap:6px}
+.mate{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;min-height:54px;font-weight:400}
+.mate.sel{border-color:var(--signal);background:#16232c}
+.mate.done{opacity:.5}
+.mate svg.av{width:34px;height:34px;flex:none}
+.mate .nm{font-weight:600;font-size:15.5px}
+.mate .rl{font-size:13.5px;color:var(--muted);line-height:1.25}
+.mate .st{margin-left:auto;font-family:var(--cond);font-size:13.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);text-align:right;white-space:nowrap}
+.mate .carry{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}
+svg.pc{width:19px;height:19px;vertical-align:middle}
+#shuttle .t{font-family:var(--cond);font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#shuttle .t b{color:var(--ink);font-weight:600}
+#shuttle .slots{display:flex;flex-wrap:wrap;gap:5px}
+#shuttle .slots svg{width:24px;height:24px}
+
+.card{flex:1 1 0;min-width:122px;max-width:176px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--panel);border:1px solid var(--line2);position:relative;transition:border-color .15s,box-shadow .15s}
+.card .top{flex:1;padding:10px 11px 8px;cursor:pointer;position:relative;min-height:96px}
+.card .top .ic{width:26px;height:26px;color:var(--accent)}
+.card .top .tt{font-family:var(--cond);font-weight:700;font-size:18px;letter-spacing:.6px;text-transform:uppercase;margin-top:4px;line-height:1.1}
+.card .top .dd{font-size:13px;line-height:1.25;color:var(--muted);margin-top:3px}
+.card .bot{padding:12px 11px 9px;background:#12161e;cursor:pointer;position:relative;min-height:72px;font-size:13.5px;line-height:1.3;border-top:1px solid var(--line)}
+.card .bot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(-45deg,#c98a2e 0 6px,#12161e 6px 12px);opacity:.85}
+.card .bot .lbl{font-family:var(--cond);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#c98a2e;margin-bottom:4px}
+.card .bot .row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#d5dae2}
+.card .bot svg.mg{width:16px;height:16px}
+.card .badge{position:absolute;top:7px;right:7px;width:32px;height:30px}
+.card .whom{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.card .give{display:flex;gap:4px;justify-content:center;padding:6px 6px 7px;border-top:1px solid var(--line);background:#0e1218}
+.card .give button{width:32px;min-height:32px;height:32px;padding:1px;border-radius:7px;background:transparent;border-color:#2b3542;opacity:.5}
+.card .give button svg{width:28px;height:26px}
+.card .give button.on{opacity:1;border-color:var(--rc);box-shadow:inset 0 0 0 1px var(--rc);background:#1d2632}
+.card .give button:hover{opacity:.9}
+.card.mine{border-color:var(--signal)}
+.card.gloups .give{opacity:1}
+.card.gloups{border-color:var(--gl);box-shadow:0 0 0 1px var(--gl) inset}
+.card.gloups .top{opacity:.45}
+.card .tag{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:#6c45a8;padding:4px 0;pointer-events:none}
+.card.focus .bot{box-shadow:inset 0 0 0 2px var(--danger)}
+.card.used{opacity:.4}
+.card.live{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.card.off .top,.card.off .bot{cursor:default}
+
+.overlay{position:fixed;inset:0;background:#05080cd9;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.overlay.on{display:flex}
+.dlg{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:24px 28px;max-width:760px;width:100%;max-height:92dvh;overflow:auto;box-shadow:0 20px 60px #000c}
+.dlg h2{margin:0 0 8px;font-family:var(--cond);font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.dlg h3{margin:20px 0 8px;font-family:var(--cond);font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.dlg p,.dlg li{font-size:16px;line-height:1.5;color:#cfd5de}
+.dlg ul{padding-left:20px;margin:6px 0}
+.dlg li{margin-bottom:3px}
+.choice{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.rolerow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.rolerow svg{width:28px;height:28px}
+.rolerow .who{min-width:64px;font-weight:600}
+.rolerow button{min-height:38px;padding:5px 11px;font-size:15px}
+.rolehelp{font-size:14px;color:var(--muted);margin:3px 0 0}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.roletile{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;font-weight:400;padding:8px 12px}
+.roletile svg.big{width:44px;height:42px;flex:none}
+.roletile .nm{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.roletile .d{font-size:13.5px;color:var(--muted);line-height:1.25}
+.roletile.on{border-color:var(--rc);box-shadow:inset 0 0 0 1px var(--rc);background:#1d2632}
+.roletile:not(.on){opacity:.6}
+@media (max-width:560px){.roles{grid-template-columns:1fr}}
+.choice button.on,.rolerow button.on{background:#20323a;border-color:var(--signal);color:#fff}
+.dlg .go{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.stars{font-size:34px;letter-spacing:8px;color:var(--accent)}
+.stars .off{color:#2b3542}
+
+/* jetons de la station */
+.tok{transition:transform .5s cubic-bezier(.4,.1,.2,1)}
+.bob{animation:breathe 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{from{transform:scale(.96,1.03)}to{transform:scale(1.04,.97)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+.spawn-in{animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+[data-m],[data-e],[data-g],[data-a],[data-door]{cursor:pointer}
+
+@media (max-aspect-ratio: 5/4), (max-width: 900px){
+  #app{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"head" "board" "prompt" "actions" "cards" "crew" "shuttle";height:auto;min-height:100dvh}
+  #side{display:contents}
+  #prompt{grid-area:prompt} #actions{grid-area:actions} #crew{grid-area:crew} #shuttle{grid-area:shuttle}
+  #board{height:auto}
+  #station{height:auto}
+  #cards{justify-content:flex-start}
+  #gauge{margin-left:0}
+}
+@media (max-width: 520px){
+  h1{font-size:22px}
+  .card{min-width:150px}
+  button{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Gloups<span>.</span></h1>
+    <div id="info"></div>
+    <div id="gauge"></div>
+    <div class="menu"><button class="small" id="btnRules">Règles</button><button class="small" id="btnNew">Nouvelle partie</button></div>
+  </header>
+  <main id="board"><svg id="station" viewBox="0 0 1000 640" aria-label="La station spatiale"></svg></main>
+  <aside id="side">
+    <div id="prompt" class="box"></div>
+    <div id="actions"></div>
+    <div id="crew"></div>
+    <div id="shuttle" class="box"></div>
+  </aside>
+  <section id="cards" aria-label="Cartes de la manche"></section>
+</div>
+
+<div id="setup" class="overlay"><div class="dlg">
+  <h2>Gloups</h2>
+  <p>La station spatiale est envahie par les <b>Gloups</b>, des extraterrestres gentils mais très collants.
+  Ensemble, réparez la navette de secours et partez tous avant que la station soit pleine de Gloups !</p>
+  <h3>Combien de joueurs ?</h3>
+  <div class="choice" id="chPlayers"></div>
+  <p id="soloNote" style="font-size:14.5px;color:#8c97a7;margin:2px 0"></p>
+  <h3>Niveau</h3>
+  <div class="choice" id="chLevel"></div>
+  <p id="levelNote" style="font-size:14.5px;color:#8c97a7;margin:2px 0"></p>
+  <h3>Rôles</h3>
+  <div id="chRoles"></div>
+  <h3>Comment on joue</h3>
+  <ul>
+    <li>Chaque astronaute est un <b>rôle</b>, avec sa couleur et sa forme. À chaque manche, on choisit <b>ensemble</b> une carte pour chaque rôle : sous la carte, on touche le rôle qui la prend.</li>
+    <li><b>La carte que personne ne prend, ce sont les Gloups qui la jouent.</b> Touchez le bas d'une carte pour voir ce qu'ils feraient.</li>
+    <li>Allez chercher les pièces (câbles, puces, tuyaux) et rapportez-les à la navette, dans le Hangar.</li>
+    <li>On peut traverser un module où il y a un Gloup, mais celui qui finit la manche avec un Gloup est englué : retour au Sas central, et on lâche sa pièce.</li>
+    <li>Quand la navette est complète, tout le monde au Hangar, et décollage !</li>
+  </ul>
+  <div class="go"><button class="primary" id="btnStart">Jouer</button><button id="btnRules2">Toutes les règles</button></div>
+</div></div>
+
+<div id="rules" class="overlay"><div class="dlg">
+  <h2>Les règles</h2>
+  <h3>Le but</h3>
+  <p>Tout le monde joue ensemble. On gagne si la navette a toutes ses pièces <b>et</b> que tous les astronautes sont dans le Hangar, sans Gloup dans le Hangar.
+  On perd si la jauge de Gloups (en haut) est pleine.</p>
+  <h3>Une manche</h3>
+  <ul>
+    <li><b>1. Les cartes.</b> Il y a une carte de plus que d'astronautes. Le haut d'une carte, c'est ce que fait un astronaute. Le bas, sur fond rayé, c'est ce que font les Gloups si personne ne la prend.</li>
+    <li><b>2. On choisit.</b> On discute et on donne une carte à chaque astronaute : sous chaque carte, on touche le rôle qui la prend (on retouche pour annuler). Toucher la carte elle-même montre ce que feraient les Gloups. Si on n'est pas d'accord, c'est le <b>Capitaine</b> qui décide. Le Capitaine change à chaque manche.</li>
+    <li><b>3. Les astronautes jouent</b>, chacun son tour, dans l'ordre qu'on veut.</li>
+    <li><b>4. Les Gloups jouent</b> la carte qui reste. Puis <b>un nouveau Gloup sort</b> toujours d'une bouche d'aération : Observatoire, puis Antenne, puis Serre, puis on recommence. Le détail est plus bas.</li>
+  </ul>
+  <p>Pendant la manche, les flèches rouges en pointillés montrent ce que vont faire les Gloups.</p>
+  <h3>Les astronautes</h3>
+  <ul>
+    <li><b>Avancer :</b> d'un module à un module voisin, par un couloir, l'ascenseur ou une échelle. On peut avancer moins que ce que dit la carte. On peut traverser un module où il y a un Gloup, et même y prendre une pièce, mais il vaut mieux ne pas s'y arrêter : à la fin de la manche, tout astronaute qui est avec un Gloup est englué.</li>
+    <li><b>Prendre une pièce</b> (gratuit) : dans l'Atelier (câble jaune), le Labo (puce verte) ou le Recyclage (tuyau bleu). On ne porte qu'<b>une</b> pièce à la fois.</li>
+    <li><b>Poser une pièce</b> dans la navette : automatique en arrivant au Hangar.</li>
+    <li><b>Donner une pièce</b> (gratuit) à un astronaute qui est dans le même module.</li>
+    <li><b>Poser une pièce</b> (gratuit) par terre dans ton module : n'importe quel astronaute pourra la ramasser plus tard. Posée à sa source, elle retourne dans la réserve.</li>
+    <li><b>Ouvrir une porte</b> (gratuit) qui touche ton module : touche la porte, elle est entourée en vert. Les portes arrêtent les Gloups, jamais les astronautes.</li>
+    <li>Tant que personne n'a joué, on peut <b>revenir aux cartes</b>. Pendant son tour, on peut <b>recommencer</b> ou <b>choisir un autre astronaute</b>.</li>
+  </ul>
+  <h3>Les cartes</h3>
+  <ul>
+    <li><b>Courir 2</b> ou <b>Courir 3</b> : avance de 2 ou 3 modules.</li>
+    <li><b>Courir 1 + porte</b> : avance de 1, puis ferme une porte sur un couloir qui touche ton module. Les Gloups ne passent pas les portes, les astronautes si. Il n'y a que 3 portes : en fermer une quatrième rouvre la plus ancienne (elle est signalée en pointillés avant).</li>
+    <li><b>Jetpack</b> : va directement dans n'importe quel module.</li>
+    <li><b>Courir 1 + Sas</b> : avance de 1, et éjecte dans l'espace un Gloup qui est dans ton module ou un module voisin, avant ou après avoir avancé.</li>
+    <li><b>Courir 2 + Tube</b> : avance de 2, et tu peux envoyer ta pièce à un astronaute, où qu'il soit.</li>
+  </ul>
+  <h3>Les Gloups</h3>
+  <ul>
+    <li><b>Ils vont vers les astronautes.</b> Un Gloup fait toujours un pas vers l'astronaute le plus proche de lui. On compte les passages (couloir, ascenseur, échelle) ; une porte fermée coupe le passage. Le robot ne compte pas : les Gloups l'ignorent.</li>
+    <li><b>Un pas :</b> le Gloup va dans un module voisin qui le rapproche de cet astronaute. Si plusieurs modules conviennent, il prend <b>le plus haut, puis le plus à gauche</b>.</li>
+    <li>Un Gloup qui ne peut atteindre aucun astronaute <b>ne bouge pas</b>. Plusieurs Gloups peuvent être dans le même module, et ils passent les uns à travers les autres.</li>
+    <li><b>« 1 Gloup avance » :</b> seul le Gloup le plus proche d'un astronaute fait un pas. À égalité, celui qui est le plus haut, puis le plus à gauche.</li>
+    <li><b>« Tous les Gloups avancent » :</b> chaque Gloup fait un pas. L'ordre ne change rien.</li>
+    <li><b>« +1 » :</b> un nouveau Gloup sort de la bouche d'aération indiquée.</li>
+  </ul>
+  <p><b>Fin de manche, dans l'ordre :</b> 1. les Gloups qui avancent ; 2. les nouveaux Gloups de la carte ; 3. le Gloup de la manche, à la bouche suivante ; 4. <b>Englué !</b> Tout astronaute qui se trouve avec un Gloup lâche sa pièce sur place et retourne au Sas central. S'il y a un Gloup au Sas, il va dans le module libre le plus proche (à égalité : le plus haut, puis le plus à gauche).</p>
+  <h3>Niveau Expert</h3>
+  <ul>
+    <li><b>Portes fragiles :</b> les Gloups comptent les pas comme s'il n'y avait pas de portes. Si leur pas passe par une porte fermée, la porte saute (elle se rouvre) et le Gloup reste sur place. À égalité, un Gloup préfère un passage ouvert.</li>
+    <li><b>Décollage après les Gloups :</b> quand la navette est complète et que tout le monde est au Hangar, il faut encore tenir jusqu'à la fin de la manche. On décolle s'il n'y a toujours aucun Gloup au Hangar et que personne n'a été englué.</li>
+    <li><b>Les Gloups ne dorment jamais :</b> à chaque manche, après la carte laissée, le Gloup le plus proche d'un astronaute fait un pas, puis le nouveau Gloup sort.</li>
+  </ul>
+  <h3>Les rôles</h3>
+  <ul>
+    <li><b>Pilote :</b> ses déplacements font 1 module de plus (sauf le Jetpack).</li>
+    <li><b>Mécano :</b> porte 2 pièces au lieu d'une.</li>
+    <li><b>Ingénieure :</b> à chacun de ses tours, peut fermer une porte en plus.</li>
+    <li><b>Robot :</b> les Gloups ne s'intéressent pas à lui. Il n'est jamais englué : il peut finir son tour chez un Gloup.</li>
+  </ul>
+  <h3>Réglages</h3>
+  <p>La navette demande autant de pièces de chaque couleur qu'il y a d'astronautes. Seul, on dirige 2 astronautes.
+  La jauge dépend du niveau et du nombre d'astronautes. Au départ, il y a 2 Gloups.</p>
+  <div class="go"><button class="primary" id="btnCloseRules">Fermer</button></div>
+</div></div>
+
+<div id="end" class="overlay"><div class="dlg" style="text-align:center">
+  <h2 id="endT"></h2>
+  <div class="stars" id="endS"></div>
+  <p id="endP"></p>
+  <div class="go" style="justify-content:center"><button class="primary" id="btnAgain">Rejouer</button><button id="btnSettings">Changer les réglages</button><button id="btnLook">Voir la station</button></div>
+</div></div>
+
+<script src="engine.js?v=2026-12-15c"></script>
+<script>
+'use strict';
+const KEY = 'gloups-v1', VER = 1;
+const SPEED = +(new URLSearchParams(location.search).get('vitesse') || 1); // pour les tests : ?vitesse=20
+const NS = 'http://www.w3.org/2000/svg';
+// Chaque rôle a sa couleur et sa silhouette : on reconnaît un astronaute à son rôle, pas au joueur.
+const ROLEVIS = {
+  pilote: { c: '#4fb3e0' },   // bleu ciel, casque à ailerons
+  meca:   { c: '#e8843c' },   // orange, casque hexagonal
+  inge:   { c: '#e9e2cf' },   // ivoire, casque à antenne
+  robot:  { c: '#a7b1bf' },   // acier, boîtier carré
+};
+const rcol = r => ROLEVIS[r].c;
+const col = a => rcol(s.roles[a]);
+const rname = a => G.ROLES[s.roles[a]].n;
+const PCOL = { j: '#e6b23c', v: '#4fb07f', b: '#4d84d6' };
+const PNAME = { j: 'câble', v: 'puce', b: 'tuyau' };
+const MW = 205, MH = 170;
+const mx = m => 30 + G.MODS[m].x * 245, my = m => 40 + G.MODS[m].y * 200;
+const COND = "Barlow Condensed,Barlow,sans-serif";
+// Pictogrammes au trait (24×24, couleur courante)
+const ICONS = {
+  run:  '<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',
+  door: '<path d="M6 21V4h12v17M4 21h16"/><circle cx="14.5" cy="12.5" r=".9" fill="currentColor"/>',
+  jet:  '<path d="M12 3l4 6h-8z"/><path d="M10 9v6h4V9M10 19l2 2 2-2M12 15v6"/>',
+  sas:  '<circle cx="9" cy="12" r="6"/><path d="M14 7l7-4M21 3v5M21 3h-5"/>',
+  tube: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9M13.5 9l3 3-3 3"/>',
+};
+const icon = (k, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
+const TOPTXT = {
+  run2: { ic: 'run',  t: 'Courir 2', d: 'Avance de 2 modules.' },
+  run3: { ic: 'run',  t: 'Courir 3', d: 'Avance de 3 modules.' },
+  door: { ic: 'door', t: 'Courir 1 + porte', d: 'Avance de 1, puis ferme une porte.' },
+  jet:  { ic: 'jet',  t: 'Jetpack', d: 'Va directement dans n’importe quel module.' },
+  sas:  { ic: 'sas',  t: 'Courir 1 + Sas', d: 'Avance de 1. Éjecte un Gloup ici ou à côté, avant ou après.' },
+  tube: { ic: 'tube', t: 'Courir 2 + Tube', d: 'Avance de 2. Envoie ta pièce à n’importe qui.' },
+};
+const atMod = m => ({ 0: 'à l’Observatoire', 1: 'au Pilotage', 2: 'au Labo', 3: 'à l’Antenne', 4: 'à l’Atelier', 5: 'au Sas central',
+  6: 'à la Cantine', 7: 'au Dortoir', 8: 'à la Serre', 9: 'au Recyclage', 10: 'à la Soute', 11: 'au Hangar' })[m];
+
+let s = null;
+const ui = { hint: null, sel: 0, focus: -1, mode: null, snap: null, busy: false, last: null, np: 2, level: 'normal', view: null, roles: ['pilote', 'meca', 'inge', 'robot'] };
+const $ = id => document.getElementById(id);
+
+/* ---------- dessins ---------- */
+function pieceShape(p, empty) {
+  const f = empty ? 'none' : PCOL[p], st = empty ? PCOL[p] : '#0c1016', da = empty ? ' stroke-dasharray="3 2"' : '', op = empty ? ' opacity=".6"' : '';
+  if (p === 'j') return `<g${op}><circle r="8.5" fill="${f}" stroke="${st}" stroke-width="1.6"${da}/>${empty ? '' : '<path d="M-3 -5 L1.5 -1 L-1.5 1 L3 5" fill="none" stroke="#3d2c06" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'}</g>`;
+  if (p === 'v') return `<g${op}><rect x="-7.5" y="-7.5" width="15" height="15" rx="2" fill="${f}" stroke="${st}" stroke-width="1.6"${da}/>${empty ? '' : '<rect x="-3.2" y="-3.2" width="6.4" height="6.4" rx=".8" fill="#163d29"/><path d="M-10.5 -3.5H-7.5M-10.5 0H-7.5M-10.5 3.5H-7.5M7.5 -3.5H10.5M7.5 0H10.5M7.5 3.5H10.5" stroke="' + PCOL.v + '" stroke-width="1.4"/>'}</g>`;
+  return `<g${op}><rect x="-10" y="-5" width="20" height="10" rx="5" fill="${f}" stroke="${st}" stroke-width="1.6"${da}/>${empty ? '' : '<rect x="-2.5" y="-5" width="2.6" height="10" fill="#1f3e70"/>'}</g>`;
+}
+const pieceSvg = (p, empty, cls = 'pc') => `<svg class="${cls}" viewBox="-12 -12 24 24" aria-label="${PNAME[p]}">${pieceShape(p, empty)}</svg>`;
+// Gloup : une masse organique sans visage, avec un noyau lumineux.
+function gloupShape(ghost) {
+  return `<g${ghost ? ' opacity=".45"' : ''}><path d="M-15 9 C-19 -1 -14 -14 -3 -15 C7 -17 17 -9 16 1 C18 7 14 13 7 13 C3 16 -5 15 -8 13 C-12 14 -15 12 -15 9Z" fill="url(#gGrad)" stroke="#3b2560" stroke-width="1.6"${ghost ? ' stroke-dasharray="4 3"' : ''}/>`
+    + `<circle cx="1" cy="-1" r="5.5" fill="url(#gCore)"/><circle cx="-7" cy="-7" r="1.6" fill="#e3d3fa" opacity=".7"/><circle cx="8" cy="6" r="1.2" fill="#e3d3fa" opacity=".5"/></g>`;
+}
+const GRAD = `<defs><radialGradient id="gGrad" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#bc93f2"/><stop offset="1" stop-color="#7044b4"/></radialGradient>`
+  + `<radialGradient id="gCore"><stop offset="0" stop-color="#f3e8ff"/><stop offset=".5" stop-color="#c8a6f2"/><stop offset="1" stop-color="#c8a6f2" stop-opacity="0"/></radialGradient></defs>`;
+const gloupSvg = (cls = 'mg') => `<svg class="${cls}" viewBox="-19 -18 38 34">${GRAD}${gloupShape()}</svg>`;
+// Astronaute : casque vu de face, visière sombre, liseré clair. Robot : boîtier.
+const VISOR = `<rect x="-10" y="-7" width="20" height="10" rx="5" fill="#141b24"/><path d="M-6.5 -4 H0.5" stroke="#9fc9d6" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>`;
+function roleShape(r) {
+  const c = rcol(r), k = 'stroke="#0c1016" stroke-width="2" stroke-linejoin="round"';
+  if (r === 'pilote') return `<path d="M-14 0 L-21 8 L-12 9Z M14 0 L21 8 L12 9Z" fill="${c}" ${k}/><circle r="15" fill="${c}" ${k}/>${VISOR}`;
+  if (r === 'meca') return `<path d="M0 -17 L14.7 -8.5 L14.7 8.5 L0 17 L-14.7 8.5 L-14.7 -8.5Z" fill="${c}" ${k}/>${VISOR}`;
+  if (r === 'inge') return `<path d="M6 -12 L10 -20" stroke="#0c1016" stroke-width="2"/><circle cx="10.5" cy="-20.5" r="2.6" fill="${c}" ${k}/><circle r="15" fill="${c}" ${k}/>${VISOR}`;
+  return `<rect x="-15" y="-14" width="30" height="28" rx="5" fill="${c}" ${k}/><rect x="-10" y="-6" width="20" height="7" rx="2" fill="#141b24"/><rect x="-7" y="-4" width="5" height="3" rx="1" fill="#f0a33a"/><rect x="2" y="-4" width="5" height="3" rx="1" fill="#f0a33a"/><path d="M-6 7H6" stroke="#141b24" stroke-width="1.8" stroke-linecap="round"/>`;
+}
+const astroShape = (a, roles) => roleShape(roles[a]);
+const astroSvg = (a, roles, cls = 'av') => `<svg class="${cls}" viewBox="-23 -24 46 44">${astroShape(a, roles)}</svg>`;
+const roleSvg = (r, cls = 'av') => `<svg class="${cls}" viewBox="-23 -24 46 44">${roleShape(r)}</svg>`;
+
+/* ---------- positions ---------- */
+const TS = 1.4; // échelle des jetons
+const astroXY = (a, m) => [mx(m) + 34 + a * 46, my(m) + 120];
+function gloupXY(view, gi) {
+  const m = view.gl[gi]; let k = 0;
+  for (let i = 0; i < gi; i++) if (view.gl[i] === m) k++;
+  return gSlot(m, k);
+}
+const gSlot = (m, k) => [mx(m) + 36 + (k % 4) * 44 + (k >= 4 ? 22 : 0), my(m) + 70 + (k >= 4 ? 8 : 0)];
+function nextGloupXY(view, m, extra = 0) {
+  let k = extra; view.gl.forEach(x => { if (x === m) k++; });
+  return gSlot(m, k);
+}
+function edgeGeom(e) {
+  const [a, b, kind] = G.EDGES[e];
+  const A = G.MODS[a], B = G.MODS[b];
+  if (A.y === B.y) { const x1 = mx(a) + MW, x2 = mx(b), cy = my(a) + MH / 2; return { h: true, kind, x1, x2, y1: cy, y2: cy, cx: (x1 + x2) / 2, cy }; }
+  const cx = mx(a) + MW / 2, y1 = my(a) + MH, y2 = my(b); return { h: false, kind, x1: cx, x2: cx, y1, y2, cx, cy: (y1 + y2) / 2 };
+}
+const doorGlyph = (cx, cy) => `<g transform="translate(${cx - 10} ${cy - 10}) scale(.85)" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">${ICONS.door}</g>`;
+
+/* ---------- station (décor, modules, couloirs, surbrillances) ---------- */
+function renderStatic() {
+  const svg = $('station');
+  const live = s.phase === 'act' && s.act && !ui.busy;
+  const targets = live && !ui.mode ? G.moveTargets(s) : [];
+  const doors = live && ui.mode === 'door' ? G.doorOptions(s) : [];
+  const opens = live && ui.mode === 'open' ? G.openOptions(s) : [];
+  const oldest = live && ui.mode === 'door' ? G.oldestDoorIfFull(s) : null;
+  let h = GRAD + `<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#15181d"/><rect width="4" height="8" fill="#d9952f"/></pattern>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".03" stroke-width="1"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e5484d"/></marker></defs>`;
+  // coque : cadre fin avec repères d'angle
+  h += `<rect x="10" y="18" width="980" height="604" rx="14" fill="#10151c" stroke="#232c38" stroke-width="2"/><rect x="10" y="18" width="980" height="604" rx="14" fill="url(#grid)"/>`;
+  for (const [cx, cy, dx, dy] of [[10, 18, 1, 1], [990, 18, -1, 1], [10, 622, 1, -1], [990, 622, -1, -1]])
+    h += `<path d="M${cx + dx * 4} ${cy + dy * 26}V${cy + dy * 4}H${cx + dx * 26}" fill="none" stroke="#4a5668" stroke-width="2"/>`;
+  // couloirs
+  G.EDGES.forEach((_, e) => {
+    const g = edgeGeom(e);
+    if (g.h) h += `<rect x="${g.x1 - 4}" y="${g.cy - 15}" width="${g.x2 - g.x1 + 8}" height="30" fill="#1c242f" stroke="#344052" stroke-width="1.5"/><line x1="${g.x1}" y1="${g.cy}" x2="${g.x2}" y2="${g.cy}" stroke="#3d4a5d" stroke-width="1" stroke-dasharray="4 4"/>`;
+    else if (g.kind === 'a') h += `<rect x="${g.cx - 20}" y="${g.y1 - 4}" width="40" height="${g.y2 - g.y1 + 8}" fill="#1c242f" stroke="#344052" stroke-width="1.5"/><line x1="${g.cx - 10}" y1="${g.y1}" x2="${g.cx - 10}" y2="${g.y2}" stroke="#4a586c" stroke-width="2"/><line x1="${g.cx + 10}" y1="${g.y1}" x2="${g.cx + 10}" y2="${g.y2}" stroke="#4a586c" stroke-width="2"/><rect x="${g.cx - 7}" y="${g.cy - 6}" width="14" height="12" rx="1" fill="#3a475a"/>`;
+    else { h += `<rect x="${g.cx - 16}" y="${g.y1 - 4}" width="32" height="${g.y2 - g.y1 + 8}" fill="#141a22" stroke="#2c3646" stroke-width="1.5"/><line x1="${g.cx - 9}" y1="${g.y1}" x2="${g.cx - 9}" y2="${g.y2}" stroke="#5a687c" stroke-width="2"/><line x1="${g.cx + 9}" y1="${g.y1}" x2="${g.cx + 9}" y2="${g.y2}" stroke="#5a687c" stroke-width="2"/>`;
+      for (let y = g.y1 + 6; y < g.y2; y += 9) h += `<line x1="${g.cx - 9}" y1="${y}" x2="${g.cx + 9}" y2="${y}" stroke="#5a687c" stroke-width="1.6"/>`; }
+  });
+  // modules
+  G.MODS.forEach((M, m) => {
+    const x = mx(m), y = my(m), code = 'ABC'[M.y] + (M.x + 1);
+    h += `<g data-m="${m}"><rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx="8" fill="#1a222d" stroke="#3a475a" stroke-width="1.5"/>`
+      + `<rect x="${x}" y="${y}" width="${MW}" height="34" rx="8" fill="#212b38"/><rect x="${x}" y="${y + 26}" width="${MW}" height="8" fill="#212b38"/>`
+      + `<line x1="${x}" y1="${y + 34}" x2="${x + MW}" y2="${y + 34}" stroke="#3a475a" stroke-width="1"/>`
+      + `<text x="${x + 12}" y="${y + 23}" font-size="16" font-weight="600" letter-spacing="1.4" fill="#c9d1dc" font-family="${COND}">${M.n.toUpperCase()}</text>`
+      + `<text x="${x + MW - 10}" y="${y + MH - 8}" font-size="11" letter-spacing="1" text-anchor="end" fill="#4d5a6c" font-family="${COND}">${code}</text>`;
+    if (M.src) h += `<g transform="translate(${x + MW - 20} ${y + 17})"><rect x="-12" y="-12" width="24" height="24" rx="4" fill="#141a22" stroke="${PCOL[M.src]}" stroke-width="1.5"/><g transform="scale(.8)">${pieceShape(M.src)}</g></g>`;
+    if (M.vent) { h += `<g transform="translate(${x + MW - 34} ${y + 7})"><rect width="26" height="20" rx="3" fill="#1a1426" stroke="#8a62c4" stroke-width="1.5"/>`;
+      for (let i = 0; i < 4; i++) h += `<line x1="4" y1="${4.5 + i * 3.8}" x2="22" y2="${4.5 + i * 3.8}" stroke="#8a62c4" stroke-width="1.3"/>`; h += `</g>`; }
+    if (m === G.START) h += `<text x="${x + MW - 12}" y="${y + 23}" font-size="12" letter-spacing="1.2" text-anchor="end" fill="${'#8c97a7'}" font-family="${COND}">DÉPART</text>`;
+    if (m === G.HANGAR) h += shuttleDecor(x + 120, y + 92);
+    h += `</g>`;
+  });
+  // pièces posées par terre
+  s.floor.forEach((f, m) => f.forEach((p, k) => {
+    h += `<g transform="translate(${mx(m) + 22 + k * 24} ${my(m) + MH - 16})"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#10151c" stroke="#3a475a" stroke-width="1"/>${pieceShape(p)}</g>`;
+  }));
+  // portes fermées
+  const openable = live && !ui.mode ? G.openOptions(s) : [];
+  for (const e of (ui.view ? ui.view.doors : s.doors)) {
+    const g = edgeGeom(e);
+    h += `<g data-door="${e}"><rect x="${g.cx - 24}" y="${g.cy - 24}" width="48" height="48" fill="transparent"/>`
+      + (g.h ? `<rect x="${g.cx - 6}" y="${g.cy - 22}" width="12" height="44" rx="1.5" fill="url(#hz)" stroke="#0c1016" stroke-width="1.5"/>`
+             : `<rect x="${g.cx - 26}" y="${g.cy - 6}" width="52" height="12" rx="1.5" fill="url(#hz)" stroke="#0c1016" stroke-width="1.5"/>`);
+    // porte que l'astronaute actif peut rouvrir : liseré vert et étiquette, on la touche directement
+    if (openable.indexOf(e) >= 0) h += `<rect class="pulse" x="${g.cx - 28}" y="${g.cy - 28}" width="56" height="56" rx="8" fill="none" stroke="#4fb07f" stroke-width="2"/>`
+      + `<text x="${g.cx}" y="${g.cy + 42}" font-size="12" letter-spacing="1" text-anchor="middle" fill="#4fb07f" font-family="${COND}">OUVRIR</text>`;
+    h += `</g>`;
+  }
+  // surbrillances
+  for (const m of targets) h += `<rect data-m="${m}" class="pulse" x="${mx(m) - 3}" y="${my(m) - 3}" width="${MW + 6}" height="${MH + 6}" rx="10" fill="#5bc0d31a" stroke="#5bc0d3" stroke-width="3"/>`;
+  if (oldest != null) { const g = edgeGeom(oldest);
+    h += `<g><rect class="pulse" x="${g.cx - 30}" y="${g.cy - 30}" width="60" height="60" rx="8" fill="none" stroke="#f0a33a" stroke-width="2.5" stroke-dasharray="6 4"/>`
+      + `<text x="${g.cx}" y="${g.cy - 36}" font-size="13" letter-spacing="1" text-anchor="middle" fill="#f0a33a" font-family="${COND}">SE ROUVRIRA</text></g>`; }
+  for (const e of opens) { const g = edgeGeom(e);
+    h += `<g data-e="${e}"><rect class="pulse" x="${g.cx - 30}" y="${g.cy - 30}" width="60" height="60" rx="8" fill="#4fb07f33" stroke="#4fb07f" stroke-width="2.5"/></g>`; }
+  for (const e of doors) { const g = edgeGeom(e);
+    h += `<g data-e="${e}" style="color:#f0a33a"><rect class="pulse" x="${g.cx - 28}" y="${g.cy - 28}" width="56" height="56" rx="8" fill="#f0a33a30" stroke="#f0a33a" stroke-width="2.5"/>${doorGlyph(g.cx, g.cy)}</g>`; }
+  if (!document.getElementById('static')) svg.innerHTML = '<g id="static"></g><g id="ghost"></g><g id="tokens"></g>';
+  document.getElementById('static').innerHTML = h;
+}
+function shuttleDecor(cx, cy) {
+  const got = s.got.length, need = s.need.length;
+  return `<g transform="translate(${cx} ${cy})" fill="none" stroke="#7d8a9c" stroke-width="1.6" stroke-linejoin="round">`
+    + `<path d="M-58 10 L-50 -12 Q-10 -26 34 -16 Q58 -8 62 4 Q40 14 -58 14Z" fill="#202a36"/>`
+    + `<path d="M-50 -12 L-62 -24 L-40 -15 M-58 14 L-66 24 L-44 14"/><path d="M14 -14 Q30 -10 38 -2 L18 -2Z" fill="#2c3a4a"/>`
+    + `<line x1="-36" y1="0" x2="4" y2="0" stroke-dasharray="3 3"/></g>`
+    + `<text x="${cx}" y="${cy + 48}" font-size="16" font-weight="600" letter-spacing="1" text-anchor="middle" fill="${got === need ? '#4fb07f' : '#8c97a7'}" font-family="${COND}">NAVETTE ${got} / ${need}</text>`;
+}
+
+/* ---------- jetons (astronautes et Gloups), animés ---------- */
+function viewOf(t) { return { pos: t.pos.slice(), carry: t.carry.map(c => c.slice()), gl: t.gl.slice(), gid: t.gid.slice(), doors: t.doors.slice() }; }
+function renderTokens(view, fresh) {
+  const layer = document.getElementById('tokens'); if (!layer) return;
+  const keep = new Set();
+  const live = s.phase === 'act' && !ui.busy;
+  const ejectable = live && ui.mode === 'eject' ? G.ejectOptions(s) : [];
+  view.gl.forEach((m, gi) => {
+    const id = 'g' + view.gid[gi]; keep.add(id);
+    let el = layer.querySelector('#' + id);
+    const [x, y] = gloupXY(view, gi);
+    if (!el) {
+      el = document.createElementNS(NS, 'g'); el.id = id; el.setAttribute('class', 'tok');
+      el.style.transform = `translate(${x}px,${y}px)`;
+      el.innerHTML = `<g class="${fresh && fresh.has(view.gid[gi]) ? 'spawn-in' : ''}"><g class="bob" style="animation-delay:${-(view.gid[gi] * 0.37) % 1.7}s"><g transform="scale(${TS * .9})">${gloupShape()}</g></g></g><g class="ring"></g>`;
+      layer.appendChild(el);
+    }
+    el.style.transform = `translate(${x}px,${y}px)`;
+    const k = ejectable.indexOf(gi);
+    el.querySelector('.ring').innerHTML = k >= 0 ? `<circle data-g="${gi}" class="pulse" r="29" fill="#e5484d26" stroke="#e5484d" stroke-width="2.5"/>` : '';
+    if (k >= 0) el.setAttribute('data-g', gi); else el.removeAttribute('data-g');
+  });
+  for (let a = 0; a < s.n; a++) {
+    const id = 'a' + a; keep.add(id);
+    let el = layer.querySelector('#' + id);
+    const [x, y] = astroXY(a, view.pos[a]);
+    if (!el) { el = document.createElementNS(NS, 'g'); el.id = id; el.setAttribute('class', 'tok'); el.style.transform = `translate(${x}px,${y}px)`; layer.appendChild(el); }
+    el.style.transform = `translate(${x}px,${y}px)`;
+    const active = s.act && s.act.a === a && !ui.busy;
+    const canStart = live && !s.act && !s.done[a];
+    let inner = '';
+    if (active) inner += `<circle class="pulse" r="32" fill="${col(a)}26" stroke="${col(a)}" stroke-width="2.5"/>`;
+    else if (canStart) inner += `<circle r="31" fill="none" stroke="${col(a)}" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+    inner += `<g ${canStart ? `data-a="${a}"` : ''} transform="scale(${TS})">${astroShape(a, s.roles)}</g>`;
+    view.carry[a].forEach((p, i) => { inner += `<g transform="translate(${-12 + i * 24} -38) scale(1.05)"><circle r="12" fill="#0c1016" opacity=".85"/>${pieceShape(p)}</g>`; });
+    el.innerHTML = inner;
+  }
+  for (const el of [...layer.children]) if (!keep.has(el.id)) {
+    el.removeAttribute('id'); el.style.transition = 'opacity .35s'; el.style.opacity = 0; setTimeout(() => el.remove(), 360);
+  }
+}
+
+/* ---------- aperçu de ce que feront les Gloups ---------- */
+function previewEvents() {
+  if (s.over || ui.busy) return null;
+  if (s.phase === 'choose') {
+    const f = ui.focus >= 0 ? ui.focus : (G.allAssigned(s) ? G.leftovers(s)[0] : -1);
+    if (f < 0) return null;
+    const t = G.clone(s);
+    const others = t.row.map((_, i) => i).filter(i => i !== f);
+    t.assign = others.slice(0, t.n);
+    return { ri: f, ev: G.resolveEnd(t), won: t.over === 'win' };
+  }
+  if (s.phase === 'act') { const t = G.clone(s); return { ri: G.leftovers(s)[0], ev: G.resolveEnd(t), won: t.over === 'win' }; }
+  return null;
+}
+function renderGhost() {
+  const g = document.getElementById('ghost'); if (!g) return;
+  const P = previewEvents(); let h = '';
+  if (P && P.ev.length) {
+    const view = viewOf(s);   // copie qu'on fait évoluer au fil des événements
+    for (const e of P.ev) {
+      if (e.k === 'move') {
+        const gi = view.gid.indexOf(e.id); if (gi < 0) continue;
+        const [x1, y1] = gloupXY(view, gi);
+        const [x2, y2] = nextGloupXY(view, e.to);
+        view.gl[gi] = e.to;
+        const mxp = (x1 + x2) / 2 + (y2 - y1) * .18, myp = (y1 + y2) / 2 - (x2 - x1) * .18;
+        h += `<path d="M${x1} ${y1} Q${mxp} ${myp} ${x2} ${y2}" fill="none" stroke="#e5484d" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr)" class="pulse"/>`;
+        h += `<g transform="translate(${x2} ${y2}) scale(${TS * .9})">${gloupShape(true)}</g>`;
+      } else if (e.k === 'spawn') {
+        const [x, y] = nextGloupXY(view, e.to);
+        view.gl.push(e.to); view.gid.push(e.id);
+        h += `<g transform="translate(${x} ${y})" class="pulse"><g transform="scale(${TS * .9})">${gloupShape(true)}</g><rect x="12" y="-28" width="16" height="16" rx="3" fill="#e5484d"/><path d="M20 -24v8M16 -20h8" stroke="#fff" stroke-width="2"/></g>`;
+      } else if (e.k === 'break') {
+        const gd = edgeGeom(e.e);
+        h += `<g transform="translate(${gd.cx} ${gd.cy})" class="pulse"><rect x="-28" y="-28" width="56" height="56" rx="8" fill="#e5484d22" stroke="#e5484d" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#e5484d" stroke-width="3.5" stroke-linecap="round"/></g>`;
+      } else if (e.k === 'englue') {
+        const [x, y] = astroXY(e.a, e.from);
+        h += `<g transform="translate(${x} ${y})" class="pulse"><circle r="30" fill="#e5484d22" stroke="#e5484d" stroke-width="2.5"/><rect x="16" y="-34" width="16" height="16" rx="3" fill="#e5484d"/><path d="M24 -30v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="-21" r="1.3" fill="#fff"/></g>`;
+      }
+    }
+  }
+  g.innerHTML = h;
+}
+
+/* ---------- en-tête, cartes, panneau ---------- */
+function captain() { return ui.np >= 2 && s ? (s.manche - 1) % s.np : -1; }
+function renderHeader(cnt) {
+  if (cnt == null) cnt = s.gl.length;
+  const c = captain();
+  $('info').innerHTML = `Manche <b>${s.manche}</b>` + (c >= 0 ? ` · Capitaine : <b style="color:${col(c)}">${rname(c)}</b>` : '')
+    + ` · ${G.LEVELS[s.level].n}`;
+  let h = `<span class="lbl">Invasion</span>`;
+  for (let i = 0; i < s.max; i++) h += `<span class="slot${i < cnt ? ' on' : ''}"></span>`;
+  h += `<span class="num">${cnt} / ${s.max}</span>`;
+  $('gauge').innerHTML = h;
+  $('gauge').classList.toggle('hot', cnt >= s.max - 2);
+  $('gauge').title = `${s.gl.length} Gloups sur ${s.max} : quand c’est plein, on a perdu.`;
+}
+function botHtml(card) {
+  let h = '<div class="lbl">Si on la laisse</div>';
+  if (card.mv === 'one') h += `<div class="row">${gloupSvg()}<span>1 Gloup avance</span></div>`;
+  if (card.mv === 'all') h += `<div class="row">${gloupSvg()}<span>Tous les Gloups avancent</span></div>`;
+  for (const v of card.sp) h += `<div class="row">${gloupSvg()}<span>+1 ${atMod(v)}</span></div>`;
+  if (card.mv === 'none' && !card.sp.length) h += `<div class="row" style="color:#8c97a7">${s.rules && s.rules.awake ? 'Rien de plus' : 'Aucun effet'}</div>`;
+  return h;
+}
+function renderCards() {
+  const all = G.allAssigned(s);
+  const P = previewEvents();
+  $('cards').innerHTML = s.row.map((ci, ri) => {
+    const card = s.cards[ci], T = TOPTXT[card.top];
+    const who = s.assign.indexOf(ri);
+    const cls = ['card'];
+    if (s.phase !== 'choose') cls.push('off');
+    if (who >= 0) cls.push('mine');
+    const gl = (all || s.phase !== 'choose') && who < 0;
+    if (gl) cls.push('gloups');
+    if (P && P.ri === ri && s.phase === 'choose') cls.push('focus');
+    if (s.phase === 'act' && who >= 0 && s.done[who]) cls.push('used');
+    if (s.act && s.act.a === who) cls.push('live');
+    const give = s.phase === 'choose' ? `<div class="give">` + s.roles.map((r, a) =>
+        `<button class="gv${s.assign[a] === ri ? ' on' : ''}" style="--rc:${rcol(r)}" data-give="${ri}" data-ga="${a}" title="Donner cette carte : ${G.ROLES[r].n}" aria-label="Donner à ${G.ROLES[r].n}">${roleSvg(r, '')}</button>`).join('') + `</div>` : '';
+    return `<div class="${cls.join(' ')}" data-ri="${ri}"${who >= 0 ? ` style="border-color:${col(who)};box-shadow:inset 0 0 0 1px ${col(who)}"` : ''}>
+      <div class="top" data-top="${ri}">${icon(T.ic)}<div class="tt">${T.t}</div><div class="dd">${T.d}</div>
+      ${who >= 0 ? `<span class="badge">${astroSvg(who, s.roles, '')}</span><div class="whom" style="color:${col(who)}">${rname(who)}</div>` : ''}</div>
+      <div class="bot" data-bot="${ri}">${botHtml(card)}</div>${give}
+      ${gl ? '<div class="tag">Pour les Gloups</div>' : ''}</div>`;
+  }).join('');
+}
+function roleTxt(a) { const R = G.ROLES[s.roles[a]]; return R.n; }
+function nameHtml(a) { return `<span class="who" style="color:${col(a)}">${rname(a)}</span>`; }
+function renderCrew() {
+  $('crew').innerHTML = s.pos.map((m, a) => {
+    const cls = ['mate'];
+    let st = '';
+    if (s.phase === 'choose') st = s.assign[a] >= 0 ? TOPTXT[s.cards[s.row[s.assign[a]]].top].t : 'pas de carte';
+    else if (s.phase === 'act') {
+      if (s.done[a]) { cls.push('done'); st = 'a joué'; }
+      else if (s.act && s.act.a === a) { cls.push('sel'); st = 'joue'; }
+      else st = 'à jouer';
+    }
+    const carry = s.carry[a].map(p => pieceSvg(p)).join('');
+    return `<button class="${cls.join(' ')}" data-mate="${a}">${astroSvg(a, s.roles)}
+      <span><span class="nm" style="color:${col(a)}">${rname(a)}</span><span class="carry">${carry}</span><br>
+      ${cls.includes('sel') ? `<span class="rl">${G.ROLES[s.roles[a]].d}</span>` : ''}</span><span class="st">${st}</span></button>`;
+  }).join('');
+}
+function renderShuttle() {
+  const left = G.remaining(s);
+  let h = `<div class="t">Navette · <b>${s.got.length} / ${s.need.length}</b> pièces</div><div class="slots">`;
+  const got = s.got.slice();
+  for (const p of s.need) { const i = got.indexOf(p); if (i >= 0) { got.splice(i, 1); h += pieceSvg(p, false, ''); } else h += pieceSvg(p, true, ''); }
+  h += '</div>';
+  if (!left.length) h += `<div style="margin-top:8px;color:#4fb07f;font-weight:600">Navette prête. Tout le monde au Hangar${s.rules && s.rules.late ? ', puis tenez jusqu\u2019à la fin de la manche, sans Gloup au Hangar' : ''}.</div>`;
+  $('shuttle').innerHTML = h;
+}
+function evSummary(ev) {
+  if (!ev || !ev.length) return '';
+  const mv = ev.filter(e => e.k === 'move').length;
+  const parts = [];
+  if (mv) parts.push(mv === 1 ? 'un Gloup a avancé' : `${mv} Gloups ont avancé`);
+  const sp = ev.filter(e => e.k === 'spawn').map(e => atMod(e.to));
+  if (sp.length) parts.push((sp.length === 1 ? 'un Gloup est sorti ' : `${sp.length} Gloups sont sortis : `) + sp.join(', '));
+  const br = ev.filter(e => e.k === 'break').length;
+  if (br) parts.push(br === 1 ? 'une porte a sauté' : `${br} portes ont sauté`);
+  const en = ev.filter(e => e.k === 'englue').map(e => rname(e.a));
+  if (en.length) parts.push(`englué${en.length > 1 ? 's' : ''} : ${en.join(', ')}`);
+  return 'Dernière manche : ' + parts.join(' ; ') + '.';
+}
+function renderSide() {
+  let p = '', acts = '';
+  if (s.phase === 'choose') {
+    const all = G.allAssigned(s);
+    const c = captain();
+    if (!all) p = `Donnez une carte à chaque rôle : sous chaque carte, touchez le rôle qui la prend. La carte qui reste ira aux Gloups.
+      <span class="hint">Touchez une carte pour voir sur la station ce que feraient les Gloups si on la leur laissait.${c >= 0 ? ` En cas de désaccord, ${nameHtml(c)} (Capitaine) décide.` : ''}</span>`;
+    else p = `La carte qui reste est <b>pour les Gloups</b> : les flèches rouges montrent ce qu'ils feront à la fin de la manche.
+      <span class="hint">Pour changer, touchez une autre carte. Prêts ?</span>`;
+    if (ui.last) p += `<span class="ev">${ui.last}</span>`;
+    if (all) acts = `<button class="primary" data-do="go">Valider les cartes</button>`;
+  } else if (s.phase === 'act' && !s.act) {
+    p = `Touchez un astronaute qui n'a pas encore joué (sur la station ou dans la liste).<span class="hint">Les flèches rouges en pointillés montrent ce que feront les Gloups à la fin de la manche.</span>`;
+    if (!s.done.some(Boolean)) acts = `<button class="warn" data-do="back">Revenir aux cartes</button>`;
+  } else if (s.phase === 'act') {
+    const A = s.act, a = A.a, card = TOPTXT[s.cards[s.row[s.assign[a]]].top];
+    const tg = G.moveTargets(s);
+    p = `${nameHtml(a)} joue <b>${card.t}</b>.`;
+    if (G.gloupAt(s, s.pos[a]) && !G.isRobot(s, a)) p += `<span class="hint" style="color:#e9a4a6">Un Gloup est ici : rester dans ce module jusqu\u2019à la fin de la manche, c\u2019est être englué.</span>`;
+    if (ui.mode === 'door') p += `<span class="hint">Touchez le couloir à fermer (en orange). Portes fermées : ${s.doors.length} / ${G.MAXDOORS}.${G.oldestDoorIfFull(s) != null ? ' Il n\u2019y a que 3 portes : la plus ancienne (pointillés) se rouvrira.' : ''}</span>`;
+    else if (ui.mode === 'open') p += `<span class="hint">Touchez la porte à rouvrir (en vert).</span>`;
+    else if (ui.mode === 'eject') p += `<span class="hint">Touchez le Gloup à éjecter (cercles rouges).</span>`;
+    else if (A.jet) p += `<span class="hint">Jetpack : touchez n'importe quel module éclairé.</span>`;
+    else if (A.steps > 0 && tg.length) p += `<span class="hint">Touchez un module éclairé pour avancer.</span>`;
+    else if (A.steps > 0) p += `<span class="hint">Impossible d'avancer : des Gloups bloquent le passage.</span>`;
+    if (A.steps > 0 || A.jet) acts += `<div class="steps">${A.jet ? 'Jetpack disponible' : A.steps + (A.steps > 1 ? ' pas restants' : ' pas restant')}</div>`;
+    const m = s.pos[a];
+    for (const pc of G.PIECES) if (G.SRC[pc] === m) acts += `<button data-do="take" data-p="${pc}" ${G.canTake(s, pc) ? '' : 'disabled'}>Prendre ${pieceSvg(pc)} ${PNAME[pc]}</button>`;
+    for (let b = 0; b < s.n; b++) if (G.canGive(s, b)) s.carry[a].forEach((pc, i) => {
+      acts += `<button data-do="give" data-b="${b}" data-i="${i}">${s.pos[b] === m ? 'Donner' : 'Envoyer'} ${pieceSvg(pc)} à ${rname(b)}</button>`; });
+    s.floor[m].forEach((pc, k) => { acts += `<button data-do="pick" data-k="${k}" ${G.canPick(s, k) ? '' : 'disabled'}>Ramasser ${pieceSvg(pc)} ${PNAME[pc]}</button>`; });
+    if (G.openOptions(s).length) acts += `<button data-do="open" class="${ui.mode === 'open' ? 'primary' : ''}">Ouvrir une porte</button>`;
+    if (G.doorOptions(s).length) acts += `<button data-do="door" class="${ui.mode === 'door' ? 'primary' : ''}">Fermer une porte${A.door ? '' : ' (Ingénieure)'}</button>`;
+    if (G.ejectOptions(s).length) acts += `<button data-do="eject" class="${ui.mode === 'eject' ? 'primary' : ''}">Éjecter un Gloup</button>`;
+    s.carry[a].forEach((pc, i) => { acts += `<button class="small warn" data-do="drop" data-i="${i}">${G.SRC[pc] === m ? 'Remettre' : 'Poser'} ${pieceSvg(pc)} ${G.SRC[pc] === m ? 'en réserve' : 'ici'}</button>`; });
+    acts += `<button class="small warn" data-do="undo">Recommencer son tour</button><button class="small warn" data-do="other">Choisir un autre astronaute</button><button class="primary" data-do="end">Terminer</button>`;
+  } else if (ui.busy) p = `<b>Les Gloups jouent…</b>`;
+  if (ui.hint) p += `<span class="hint" style="color:#f0a33a">${ui.hint}</span>`;
+  $('prompt').innerHTML = p || '&nbsp;';
+  $('actions').innerHTML = acts;
+}
+function render() {
+  if (!s) return;
+  renderHeader(ui.view ? ui.view.gl.length : null); renderStatic(); renderTokens(ui.view || viewOf(s)); renderGhost(); renderCards(); renderCrew(); renderShuttle(); renderSide();
+}
+
+/* ---------- partie ---------- */
+function save() { try { if (s) localStorage.setItem(KEY, JSON.stringify({ v: VER, s, np: ui.np, level: ui.level, last: ui.last, roles: ui.roles })); } catch (e) {} }
+function load() {
+  try { const t = JSON.parse(localStorage.getItem(KEY)); if (t && t.v === VER && t.s) { ui.np = t.np; ui.level = t.level; ui.last = t.last; if (t.roles) ui.roles = t.roles; return t.s; } } catch (e) {}
+  return null;
+}
+function start() {
+  const n = Math.max(2, ui.np);
+  if (ui.pick && ui.pick.length === n) ui.roles = ui.pick.concat(G.ROLE_KEYS.filter(r => ui.pick.indexOf(r) < 0));
+  s = G.newGame({ n, level: ui.level, roles: ui.roles.slice(0, n) });
+  s.np = ui.np;
+  ui.sel = 0; ui.focus = -1; ui.mode = null; ui.snap = null; ui.last = null; ui.view = null;
+  const tl = document.getElementById('tokens'); if (tl) tl.innerHTML = '';
+  $('setup').classList.remove('on'); $('end').classList.remove('on');
+  save(); render();
+}
+function nextSel() {
+  for (let k = 1; k <= s.n; k++) { const a = (ui.sel + k) % s.n; if (s.assign[a] < 0) { ui.sel = a; return; } }
+}
+function beginAstro(a) {
+  if (s.phase !== 'act' || s.act || s.done[a] || ui.busy) return;
+  ui.snap = JSON.stringify(s);
+  G.begin(s, a); ui.mode = null; save(); render();
+}
+function finishAct() {
+  const last = s.done.filter(Boolean).length === s.n - 1;
+  if (!last) { G.endAct(s, Math.random); ui.mode = null; ui.snap = null; save(); render(); return; }
+  const before = viewOf(s);
+  G.endAct(s, Math.random);
+  ui.mode = null; ui.snap = null;
+  animate(before, s.ev || []);
+}
+function animate(before, ev) {
+  ui.busy = true; ui.view = before;
+  render();
+  $('prompt').innerHTML = s.over === 'win' ? '<b>Décollage !</b>' : '<b>Les Gloups jouent…</b>';
+  $('cards').querySelectorAll('.card').forEach(c => c.classList.add('off'));
+  let i = 0;
+  const step = () => {
+    if (i >= ev.length) {
+      setTimeout(() => {
+        ui.busy = false; ui.view = null; ui.last = s.over ? null : evSummary(ev);
+        ui.sel = 0; ui.focus = -1; save(); render();
+        if (s.over) showEnd();
+      }, (ev.length ? 500 : 200) / SPEED);
+      return;
+    }
+    const e = ev[i++], v = ui.view, fresh = new Set();
+    if (e.k === 'move') { const gi = v.gid.indexOf(e.id); if (gi >= 0) v.gl[gi] = e.to; }
+    else if (e.k === 'spawn') { v.gl.push(e.to); v.gid.push(e.id); fresh.add(e.id); }
+    else if (e.k === 'englue') { v.pos[e.a] = e.to; v.carry[e.a] = []; }
+    else if (e.k === 'break') { v.doors = v.doors.filter(x => x !== e.e); renderStatic(); }
+    renderTokens(v, fresh); renderHeader(v.gl.length);
+    setTimeout(step, (e.k === 'englue' ? 900 : 650) / SPEED);
+  };
+  setTimeout(step, 400 / SPEED);
+}
+function showEnd() {
+  const win = s.over === 'win';
+  $('endT').textContent = win ? 'Décollage réussi !' : 'Les Gloups ont gagné…';
+  if (win) {
+    const free = s.max - s.gl.length, st = free >= Math.ceil(s.max * .4) ? 3 : free >= 2 ? 2 : 1;
+    $('endS').innerHTML = [0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}">★</span>`).join('');
+    $('endP').textContent = `Tout l'équipage a quitté la station en ${s.manche} manches, avec ${s.gl.length} Gloups à bord. Bravo !`;
+  } else {
+    $('endS').innerHTML = '';
+    const r = G.remaining(s).length;
+    $('endP').textContent = `La station est pleine de Gloups (${s.gl.length}). ` + (r ? `Il manquait encore ${r} pièce${r > 1 ? 's' : ''} à la navette.` : 'La navette était prête : il fallait encore rejoindre le Hangar !') + ' On réessaie ?';
+  }
+  $('end').classList.add('on');
+}
+
+/* ---------- interactions ---------- */
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  if (!s || ui.busy) return;
+  if (!t.closest('[data-door]')) ui.hint = null;
+  // Choix des cartes : on touche le rôle qui prend la carte (les pastilles sous la carte).
+  const gv = t.closest('[data-give]');
+  if (gv && s.phase === 'choose') {
+    const ri = +gv.dataset.give, a = +gv.dataset.ga;
+    G.setAssign(s, a, s.assign[a] === ri ? -1 : ri);
+    ui.focus = -1; save(); render(); return;
+  }
+  // Toucher la carte elle-même : voir ce que feraient les Gloups si on la leur laissait.
+  const top = t.closest('[data-top]'), bot = t.closest('[data-bot]');
+  if (s.phase === 'choose' && (top || bot)) {
+    const ri = +(top || bot).dataset[top ? 'top' : 'bot'];
+    ui.focus = ui.focus === ri ? -1 : ri;
+    save(); render(); return;
+  }
+  const mate = t.closest('[data-mate]');
+  if (mate) { const a = +mate.dataset.mate; if (s.phase !== 'choose') beginAstro(a); return; }
+  const tokA = t.closest('[data-a]');
+  if (tokA) { beginAstro(+tokA.getAttribute('data-a')); return; }
+  const g = t.closest('[data-g]');
+  if (g && ui.mode === 'eject') { G.eject(s, +g.getAttribute('data-g')); ui.mode = null; save(); render(); return; }
+  const e = t.closest('[data-e]');
+  if (e && ui.mode === 'door') { G.closeDoor(s, +e.getAttribute('data-e')); ui.mode = null; save(); render(); return; }
+  if (e && ui.mode === 'open') { G.openDoor(s, +e.getAttribute('data-e')); ui.mode = null; save(); render(); return; }
+  const dr = t.closest('[data-door]');
+  if (dr && !ui.mode) {
+    const de = +dr.getAttribute('data-door');
+    if (s.act && G.openDoor(s, de)) { ui.hint = null; save(); render(); return; }
+    ui.hint = s.phase === 'act' && s.act
+      ? 'Cette porte est trop loin : on ne peut rouvrir qu\u2019une porte qui touche le module de l\u2019astronaute qui joue.'
+      : 'Pour rouvrir une porte, faites jouer un astronaute qui se trouve dans l\u2019un des deux modules qu\u2019elle relie. Les portes arrêtent les Gloups, pas les astronautes.';
+    renderSide(); return;
+  }
+  const m = t.closest('[data-m]');
+  if (m && s.act && !ui.mode) { if (G.moveTo(s, +m.getAttribute('data-m'))) { save(); render(); } return; }
+  const b = t.closest('[data-do]');
+  if (b) {
+    const d = b.dataset.do;
+    if (d === 'go') { if (G.confirmChoice(s)) { ui.focus = -1; ui.last = null; } }
+    else if (d === 'take') G.take(s, b.dataset.p);
+    else if (d === 'give') G.give(s, +b.dataset.b, +b.dataset.i);
+    else if (d === 'drop') G.drop(s, +b.dataset.i);
+    else if (d === 'door') ui.mode = ui.mode === 'door' ? null : 'door';
+    else if (d === 'open') ui.mode = ui.mode === 'open' ? null : 'open';
+    else if (d === 'pick') G.pick(s, +b.dataset.k);
+    else if (d === 'back') { G.backToChoose(s); ui.sel = 0; }
+    else if (d === 'other') { if (ui.snap) { s = JSON.parse(ui.snap); ui.snap = null; ui.mode = null; } }
+    else if (d === 'eject') ui.mode = ui.mode === 'eject' ? null : 'eject';
+    else if (d === 'undo') { if (ui.snap) { const a = s.act.a; s = JSON.parse(ui.snap); G.begin(s, a); ui.mode = null; } }
+    else if (d === 'end') { finishAct(); return; }
+    save(); render();
+  }
+});
+
+function setupDialog() {
+  $('chPlayers').innerHTML = [1, 2, 3, 4].map(k => `<button class="${ui.np === k ? 'on' : ''}" data-np="${k}">${k} joueur${k > 1 ? 's' : ''}</button>`).join('');
+  $('chLevel').innerHTML = Object.entries(G.LEVELS).map(([k, L]) => `<button class="${ui.level === k ? 'on' : ''}" data-lv="${k}">${L.n}</button>`).join('');
+  $('levelNote').innerHTML = ui.level === 'expert'
+    ? 'Pour les grands : <b>portes fragiles</b>, <b>décollage après les Gloups</b>, <b>les Gloups ne dorment jamais</b>. Détails dans les règles.'
+    : { facile: 'Pour découvrir le jeu.', normal: 'Le niveau conseillé.', difficile: 'Moins de place pour les Gloups.' }[ui.level];
+  $('soloNote').textContent = ui.np === 1 ? 'Seul, tu diriges 2 astronautes.' : `${ui.np} astronautes, un par joueur.`;
+  const n = Math.max(2, ui.np);
+  if (!ui.pick) ui.pick = ui.roles.slice(0, n);
+  if (ui.pick.length > n) ui.pick = ui.pick.slice(0, n);
+  const left = n - ui.pick.length;
+  $('chRoles').innerHTML = `<p class="rolehelp" style="margin:0 0 8px">${ui.np === 1 ? 'Choisis les 2 rôles que tu vas diriger.' : `Chaque joueur prend un rôle : choisissez-en ${n}.`}</p><div class="roles">`
+    + G.ROLE_KEYS.map(r => `<button class="roletile${ui.pick.indexOf(r) >= 0 ? ' on' : ''}" style="--rc:${rcol(r)}" data-role="${r}">${roleSvg(r, 'big')}`
+      + `<span><span class="nm" style="color:${rcol(r)}">${G.ROLES[r].n}</span><br><span class="d">${G.ROLES[r].d}</span></span></button>`).join('')
+    + `</div><div class="rolerow"><button data-rand="1">Au hasard</button><span class="rolehelp">${left > 0 ? `Encore ${left} rôle${left > 1 ? 's' : ''} à choisir.` : ''}</span></div>`;
+  $('btnStart').disabled = left > 0;
+  $('setup').classList.add('on');
+}
+$('setup').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.np) {   // on garde les rôles choisis, complétés ou coupés au nouveau nombre
+    ui.np = +b.dataset.np; const n = Math.max(2, ui.np);
+    ui.pick = (ui.pick || []).slice(0, n);
+    for (const r of G.ROLE_KEYS) if (ui.pick.length < n && ui.pick.indexOf(r) < 0) ui.pick.push(r);
+    setupDialog();
+  }
+  if (b.dataset.lv) { ui.level = b.dataset.lv; setupDialog(); }
+  if (b.dataset.role) {   // cocher ou décocher un rôle ; au-delà du nombre d'astronautes, le plus ancien est remplacé
+    const r = b.dataset.role, n = Math.max(2, ui.np), i = ui.pick.indexOf(r);
+    if (i >= 0) ui.pick.splice(i, 1); else { if (ui.pick.length >= n) ui.pick.shift(); ui.pick.push(r); }
+    setupDialog();
+  }
+  if (b.dataset.rand) { ui.pick = G.shuffle(G.ROLE_KEYS.slice(), Math.random).slice(0, Math.max(2, ui.np)); setupDialog(); }
+});
+$('btnStart').onclick = start;
+$('btnNew').onclick = () => { if (s && !s.over && s.manche > 1 && !confirm('Abandonner la partie en cours ?')) return; setupDialog(); };
+$('btnRules').onclick = $('btnRules2').onclick = () => $('rules').classList.add('on');
+$('btnCloseRules').onclick = () => $('rules').classList.remove('on');
+$('rules').addEventListener('click', ev => { if (ev.target.id === 'rules') $('rules').classList.remove('on'); });
+$('btnAgain').onclick = start;
+$('btnSettings').onclick = () => { $('end').classList.remove('on'); setupDialog(); };
+$('btnLook').onclick = () => $('end').classList.remove('on');
+
+s = load();
+if (s) { render(); if (s.over) showEnd(); } else setupDialog();
+</script>
+</body>
+</html>
