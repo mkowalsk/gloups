@@ -198,60 +198,63 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 <div id="rules" class="overlay"><div class="dlg">
   <h2>Les règles</h2>
   <h3>Le but</h3>
-  <p>Tout le monde joue ensemble. On gagne si la navette a toutes ses pièces <b>et</b> que tous les astronautes sont dans le Hangar, sans Gloup dans le Hangar.
-  On perd si la jauge de Gloups (en haut) est pleine.</p>
+  <p>Tout le monde joue ensemble. On gagne si la navette a toutes ses pièces, que <b>tous</b> les astronautes sont dans le Hangar et qu'il n'y a aucun Gloup dans le Hangar.
+  On le vérifie quand le dernier astronaute a fini son tour, avant que les Gloups jouent.</p>
+  <p>La jauge (en haut) compte les Gloups dans la station. On perd si elle est pleine à la fin d'une manche. Un Gloup éjecté par le Sas fait baisser la jauge.</p>
   <h3>Une manche</h3>
   <ul>
     <li><b>1. Les cartes.</b> Il y a une carte de plus que d'astronautes. Le haut d'une carte, c'est ce que fait un astronaute. Le bas, sur fond rayé, c'est ce que font les Gloups si personne ne la prend.</li>
     <li><b>2. On choisit.</b> On discute et on donne une carte à chaque astronaute : sous chaque carte, on touche le rôle qui la prend (on retouche pour annuler). Toucher la carte elle-même montre ce que feraient les Gloups. Si on n'est pas d'accord, c'est le <b>Capitaine</b> qui décide. Le Capitaine change à chaque manche.</li>
     <li><b>3. Les astronautes jouent</b>, chacun son tour, dans l'ordre qu'on veut.</li>
-    <li><b>4. Les Gloups jouent</b> la carte qui reste. Puis <b>un nouveau Gloup sort</b> toujours d'une bouche d'aération : Observatoire, puis Antenne, puis Serre, puis on recommence. Le détail est plus bas.</li>
+    <li><b>4. Les Gloups jouent</b> le bas de la carte que personne n'a prise. Puis <b>un nouveau Gloup sort</b>, à chaque manche, d'une bouche d'aération : Observatoire, puis Antenne, puis Serre, puis on recommence. Le détail est plus bas.</li>
   </ul>
   <p>Pendant la manche, les flèches rouges en pointillés montrent ce que vont faire les Gloups.</p>
   <h3>Les astronautes</h3>
+  <p>Pendant ton tour, tu fais les actions gratuites quand tu veux : avant, entre ou après tes pas.</p>
   <ul>
     <li><b>Avancer :</b> d'un module à un module voisin, par un couloir, l'ascenseur ou une échelle. On peut avancer moins que ce que dit la carte. On peut traverser un module où il y a un Gloup, et même y prendre une pièce, mais il vaut mieux ne pas s'y arrêter : à la fin de la manche, tout astronaute qui est avec un Gloup est englué.</li>
-    <li><b>Prendre une pièce</b> (gratuit) : dans l'Atelier (câble jaune), le Labo (puce verte) ou le Recyclage (tuyau bleu). On ne porte qu'<b>une</b> pièce à la fois.</li>
-    <li><b>Poser une pièce</b> dans la navette : automatique en arrivant au Hangar.</li>
-    <li><b>Donner une pièce</b> (gratuit) à un astronaute qui est dans le même module.</li>
-    <li><b>Poser une pièce</b> (gratuit) par terre dans ton module : n'importe quel astronaute pourra la ramasser plus tard. Posée à sa source, elle retourne dans la réserve.</li>
+    <li><b>Prendre une pièce</b> (gratuit) : dans l'Atelier (câble jaune), le Labo (puce verte) ou le Recyclage (tuyau bleu). Il y en a autant qu'on veut. On ne porte qu'<b>une</b> pièce à la fois.</li>
+    <li><b>Livrer une pièce</b> : c'est automatique dès que l'astronaute est au Hangar, si la navette a encore besoin de cette pièce.</li>
+    <li><b>Donner une pièce</b> (gratuit) à un astronaute qui est dans le même module, s'il a les mains libres.</li>
+    <li><b>Poser une pièce</b> (gratuit) par terre dans ton module : n'importe quel astronaute pourra la ramasser, gratuitement. Posée à sa source, elle retourne dans la réserve.</li>
     <li><b>Ouvrir une porte</b> (gratuit) qui touche ton module : touche la porte, elle est entourée en vert. Les portes arrêtent les Gloups, jamais les astronautes.</li>
     <li>Tant que personne n'a joué, on peut <b>revenir aux cartes</b>. Pendant son tour, on peut <b>recommencer</b> ou <b>choisir un autre astronaute</b>.</li>
   </ul>
   <h3>Les cartes</h3>
   <ul>
     <li><b>Courir 2</b> ou <b>Courir 3</b> : avance de 2 ou 3 modules.</li>
-    <li><b>Courir 1 + porte</b> : avance de 1, puis ferme une porte sur un couloir qui touche ton module. Les Gloups ne passent pas les portes, les astronautes si. Il n'y a que 3 portes : en fermer une quatrième rouvre la plus ancienne (elle est signalée en pointillés avant).</li>
+    <li><b>Courir 1 + porte</b> : avance de 1, et ferme une porte sur un passage (couloir, ascenseur ou échelle) qui touche ton module, avant ou après avoir avancé. Il n'y a que 3 portes : en fermer une quatrième rouvre la plus ancienne (elle est signalée en pointillés avant).</li>
     <li><b>Jetpack</b> : va directement dans n'importe quel module.</li>
-    <li><b>Courir 1 + Sas</b> : avance de 1, et éjecte dans l'espace un Gloup qui est dans ton module ou un module voisin, avant ou après avoir avancé.</li>
-    <li><b>Courir 2 + Tube</b> : avance de 2, et tu peux envoyer ta pièce à un astronaute, où qu'il soit.</li>
+    <li><b>Courir 1 + Sas</b> : avance de 1, et éjecte dans l'espace un Gloup qui est dans ton module ou dans un module voisin, avant ou après avoir avancé. Une porte fermée n'empêche pas l'éjection.</li>
+    <li><b>Courir 2 + Tube</b> : avance de 2, et tu peux envoyer ta pièce à un astronaute, où qu'il soit (une seule fois). S'il est au Hangar, elle part dans la navette.</li>
   </ul>
   <h3>Les Gloups</h3>
+  <p>Les Gloups ne bougent que quand la carte laissée le dit (et, en Expert, un pas de plus à chaque manche).</p>
   <ul>
-    <li><b>Ils vont vers les astronautes.</b> Un Gloup fait toujours un pas vers l'astronaute le plus proche de lui. On compte les passages (couloir, ascenseur, échelle) ; une porte fermée coupe le passage. Le robot ne compte pas : les Gloups l'ignorent.</li>
+    <li><b>Ils vont vers les astronautes.</b> Quand un Gloup avance, il fait un pas vers l'astronaute le plus proche de lui. On compte les passages (couloir, ascenseur, échelle) ; une porte fermée coupe le passage. Le robot ne compte pas : les Gloups l'ignorent.</li>
     <li><b>Un pas :</b> le Gloup va dans un module voisin qui le rapproche de cet astronaute. Si plusieurs modules conviennent, il prend <b>le plus haut, puis le plus à gauche</b>.</li>
-    <li>Un Gloup qui ne peut atteindre aucun astronaute <b>ne bouge pas</b>. Plusieurs Gloups peuvent être dans le même module, et ils passent les uns à travers les autres.</li>
-    <li><b>« 1 Gloup avance » :</b> seul le Gloup le plus proche d'un astronaute fait un pas. À égalité, celui qui est le plus haut, puis le plus à gauche.</li>
+    <li>Un Gloup <b>ne bouge pas</b> s'il est déjà avec un astronaute, ou s'il ne peut atteindre aucun astronaute. Plusieurs Gloups peuvent être dans le même module, et ils passent les uns à travers les autres.</li>
+    <li><b>« 1 Gloup avance » :</b> seul le Gloup le plus proche d'un astronaute fait un pas, parmi ceux qui peuvent bouger. À égalité, celui qui est le plus haut, puis le plus à gauche.</li>
     <li><b>« Tous les Gloups avancent » :</b> chaque Gloup fait un pas. L'ordre ne change rien.</li>
-    <li><b>« +1 » :</b> un nouveau Gloup sort de la bouche d'aération indiquée.</li>
+    <li><b>« +1 » :</b> un nouveau Gloup sort de la bouche d'aération indiquée sur la carte.</li>
   </ul>
-  <p><b>Fin de manche, dans l'ordre :</b> 1. les Gloups qui avancent ; 2. les nouveaux Gloups de la carte ; 3. le Gloup de la manche, à la bouche suivante ; 4. <b>Englué !</b> Tout astronaute qui se trouve avec un Gloup lâche sa pièce sur place et retourne au Sas central. S'il y a un Gloup au Sas, il va dans le module libre le plus proche (à égalité : le plus haut, puis le plus à gauche).</p>
+  <p><b>Fin de manche, dans l'ordre :</b> 1. les Gloups de la carte laissée avancent ; 2. les nouveaux Gloups de cette carte sortent ; 3. le Gloup de la manche sort, à la bouche suivante ; 4. <b>Englué !</b> Tout astronaute qui se trouve avec un Gloup lâche sa pièce sur place et retourne au Sas central. S'il y a un Gloup au Sas, il va dans le module libre le plus proche (à égalité : le plus haut, puis le plus à gauche) ; 5. si la jauge est pleine, on a perdu.</p>
   <h3>Niveau Expert</h3>
   <ul>
     <li><b>Portes fragiles :</b> les Gloups comptent les pas comme s'il n'y avait pas de portes. Si leur pas passe par une porte fermée, la porte saute (elle se rouvre) et le Gloup reste sur place. À égalité, un Gloup préfère un passage ouvert.</li>
-    <li><b>Décollage après les Gloups :</b> quand la navette est complète et que tout le monde est au Hangar, il faut encore tenir jusqu'à la fin de la manche. On décolle s'il n'y a toujours aucun Gloup au Hangar et que personne n'a été englué.</li>
-    <li><b>Les Gloups ne dorment jamais :</b> à chaque manche, après la carte laissée, le Gloup le plus proche d'un astronaute fait un pas, puis le nouveau Gloup sort.</li>
+    <li><b>Décollage après les Gloups :</b> la victoire n'est vérifiée qu'à la toute fin de la manche, après le jeu des Gloups. Quand la navette est complète et que tout le monde est au Hangar, il faut donc tenir jusque-là : on décolle si personne n'a été englué et s'il n'y a toujours aucun Gloup au Hangar, même si la jauge vient de se remplir.</li>
+    <li><b>Les Gloups ne dorment jamais :</b> à chaque manche, après la carte laissée, le Gloup le plus proche d'un astronaute fait un pas, puis le Gloup de la manche sort.</li>
   </ul>
   <h3>Les rôles</h3>
   <ul>
     <li><b>Pilote :</b> ses déplacements font 1 module de plus (sauf le Jetpack).</li>
     <li><b>Mécano :</b> porte 2 pièces au lieu d'une.</li>
-    <li><b>Ingénieure :</b> à chacun de ses tours, peut fermer une porte en plus.</li>
-    <li><b>Robot :</b> les Gloups ne s'intéressent pas à lui. Il n'est jamais englué : il peut finir son tour chez un Gloup.</li>
+    <li><b>Ingénieure :</b> à chacun de ses tours, quelle que soit sa carte, peut fermer une porte en plus.</li>
+    <li><b>Robot :</b> les Gloups ne s'intéressent pas à lui. Il n'est jamais englué : il peut finir son tour chez un Gloup. Pour gagner, il doit quand même être au Hangar.</li>
   </ul>
   <h3>Réglages</h3>
   <p>La navette demande autant de pièces de chaque couleur qu'il y a d'astronautes. Seul, on dirige 2 astronautes.
-  La jauge dépend du niveau et du nombre d'astronautes. Au départ, il y a 2 Gloups.</p>
+  La jauge dépend du niveau et du nombre d'astronautes. Au départ, les astronautes sont au Sas central et il y a 2 Gloups, à l'Observatoire et à l'Antenne.</p>
   <div class="go"><button class="primary" id="btnCloseRules">Fermer</button></div>
 </div></div>
 
@@ -295,7 +298,7 @@ const icon = (k, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="n
 const TOPTXT = {
   run2: { ic: 'run',  t: 'Courir 2', d: 'Avance de 2 modules.' },
   run3: { ic: 'run',  t: 'Courir 3', d: 'Avance de 3 modules.' },
-  door: { ic: 'door', t: 'Courir 1 + porte', d: 'Avance de 1, puis ferme une porte.' },
+  door: { ic: 'door', t: 'Courir 1 + porte', d: 'Avance de 1. Ferme une porte, avant ou après.' },
   jet:  { ic: 'jet',  t: 'Jetpack', d: 'Va directement dans n’importe quel module.' },
   sas:  { ic: 'sas',  t: 'Courir 1 + Sas', d: 'Avance de 1. Éjecte un Gloup ici ou à côté, avant ou après.' },
   tube: { ic: 'tube', t: 'Courir 2 + Tube', d: 'Avance de 2. Envoie ta pièce à n’importe qui.' },
