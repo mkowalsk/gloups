@@ -3,7 +3,7 @@
 Petit jeu coopératif pour 1 à 4 joueurs, dès 8 ans, environ 10 minutes, jouable dans le navigateur
 sur un seul écran partagé (pensé d'abord pour une tablette en paysage).
 
-La station spatiale est envahie par les Gloups. L'équipage doit rapporter les pièces de la navette
+Le vaisseau spatial est envahi par les Gloups. L'équipage doit rapporter les pièces de la navette
 au Hangar, puis s'enfuir. À chaque manche, on se répartit les cartes : **celle que personne ne prend,
 ce sont les Gloups qui la jouent.**
 

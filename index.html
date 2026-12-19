@@ -4,15 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gloups !</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0c1016; --bg2:#111720; --panel:#151c26; --panel2:#1b2430; --line:#28323f; --line2:#364253;
   --ink:#e3e7ed; --muted:#8c97a7; --dim:#5d6878;
   --accent:#f0a33a; --signal:#5bc0d3; --gl:#9a6ad6; --danger:#e5484d; --ok:#4fb07f;
-  --font:'Barlow',system-ui,sans-serif; --cond:'Barlow Condensed','Barlow',system-ui,sans-serif;
+  --font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --cond:var(--font);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-tap-highlight-color:transparent}
@@ -30,14 +27,14 @@ button.small{font-size:14.5px;min-height:38px;padding:6px 11px}
 #app{display:grid;height:100dvh;grid-template-columns:1fr 316px;grid-template-rows:auto 1fr auto;
   grid-template-areas:"head head" "board side" "cards side";gap:10px;padding:10px 12px}
 header{grid-area:head;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
-.home{font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:3px}
+.home{font-family:var(--cond);font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:3px}
 .home:hover,.home:focus-visible{color:var(--ink);border-color:var(--line2)}
-h1{margin:0;font-family:var(--cond);font-size:28px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ink)}
+h1{margin:0;font-family:var(--cond);font-size:26px;font-weight:700;color:var(--ink)}
 h1 span{color:var(--gl)}
-#info{font-size:15px;color:var(--muted);font-family:var(--cond);letter-spacing:.6px;text-transform:uppercase}
+#info{font-size:15px;color:var(--muted);font-family:var(--cond);}
 #info b{color:var(--ink);font-weight:600}
 #gauge{display:flex;align-items:center;gap:3px;margin-left:auto}
-#gauge .lbl{font-family:var(--cond);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-right:8px}
+#gauge .lbl{font-family:var(--cond);font-size:14px;color:var(--muted);margin-right:8px}
 #gauge .slot{width:13px;height:22px;border-radius:2px;background:#1d2530;border:1px solid #2b3542}
 #gauge .slot.on{background:var(--gl);border-color:#b791e6}
 #gauge .num{font-family:var(--cond);font-size:16px;margin-left:8px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -56,7 +53,7 @@ h1 span{color:var(--gl)}
 #prompt .ev{display:block;font-size:14px;color:#e9a4a6;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 #actions{display:flex;flex-wrap:wrap;gap:6px}
 #actions:empty{display:none}
-#actions .steps{width:100%;font-family:var(--cond);font-size:15px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+#actions .steps{width:100%;font-family:var(--cond);font-size:15px;color:var(--muted)}
 #crew{display:flex;flex-direction:column;gap:6px}
 .mate{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;min-height:54px;font-weight:400}
 .mate.sel{border-color:var(--signal);background:#16232c}
@@ -64,10 +61,10 @@ h1 span{color:var(--gl)}
 .mate svg.av{width:34px;height:34px;flex:none}
 .mate .nm{font-weight:600;font-size:15.5px}
 .mate .rl{font-size:13.5px;color:var(--muted);line-height:1.25}
-.mate .st{margin-left:auto;font-family:var(--cond);font-size:13.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);text-align:right;white-space:nowrap}
+.mate .st{margin-left:auto;font-family:var(--cond);font-size:13.5px;color:var(--muted);text-align:right;white-space:nowrap}
 .mate .carry{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}
 svg.pc{width:19px;height:19px;vertical-align:middle}
-#shuttle .t{font-family:var(--cond);font-size:15px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#shuttle .t{font-family:var(--cond);font-size:15px;color:var(--muted);margin-bottom:8px}
 #shuttle .t b{color:var(--ink);font-weight:600}
 #shuttle .slots{display:flex;flex-wrap:wrap;gap:5px}
 #shuttle .slots svg{width:24px;height:24px}
@@ -76,15 +73,15 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
   background:var(--panel);border:1px solid var(--line2);position:relative;transition:border-color .15s,box-shadow .15s}
 .card .top{flex:1;padding:10px 11px 8px;cursor:pointer;position:relative;min-height:96px}
 .card .top .ic{width:26px;height:26px;color:var(--accent)}
-.card .top .tt{font-family:var(--cond);font-weight:700;font-size:18px;letter-spacing:.6px;text-transform:uppercase;margin-top:4px;line-height:1.1}
+.card .top .tt{font-family:var(--cond);font-weight:700;font-size:18px;margin-top:4px;line-height:1.1}
 .card .top .dd{font-size:13px;line-height:1.25;color:var(--muted);margin-top:3px}
 .card .bot{padding:12px 11px 9px;background:#12161e;cursor:pointer;position:relative;min-height:72px;font-size:13.5px;line-height:1.3;border-top:1px solid var(--line)}
 .card .bot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(-45deg,#c98a2e 0 6px,#12161e 6px 12px);opacity:.85}
-.card .bot .lbl{font-family:var(--cond);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#c98a2e;margin-bottom:4px}
+.card .bot .lbl{font-family:var(--cond);font-size:12px;color:#c98a2e;margin-bottom:4px}
 .card .bot .row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#d5dae2}
 .card .bot svg.mg{width:16px;height:16px}
 .card .badge{position:absolute;top:7px;right:7px;width:32px;height:30px}
-.card .whom{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.card .whom{font-family:var(--cond);font-weight:700;font-size:13px;margin-top:4px}
 .card .give{display:flex;gap:4px;justify-content:center;padding:6px 6px 7px;border-top:1px solid var(--line);background:#0e1218}
 .card .give button{width:32px;min-height:32px;height:32px;padding:1px;border-radius:7px;background:transparent;border-color:#2b3542;opacity:.5}
 .card .give button svg{width:28px;height:26px}
@@ -94,7 +91,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 .card.gloups .give{opacity:1}
 .card.gloups{border-color:var(--gl);box-shadow:0 0 0 1px var(--gl) inset}
 .card.gloups .top{opacity:.45}
-.card .tag{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:#6c45a8;padding:4px 0;pointer-events:none}
+.card .tag{position:absolute;left:0;right:0;top:36%;text-align:center;font-family:var(--cond);font-weight:700;font-size:14px;color:#fff;background:#6c45a8;padding:4px 0;pointer-events:none}
 .card.focus .bot{box-shadow:inset 0 0 0 2px var(--danger)}
 .card.used{opacity:.4}
 .card.live{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
@@ -103,8 +100,8 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 .overlay{position:fixed;inset:0;background:#05080cd9;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
 .overlay.on{display:flex}
 .dlg{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:24px 28px;max-width:760px;width:100%;max-height:92dvh;overflow:auto;box-shadow:0 20px 60px #000c}
-.dlg h2{margin:0 0 8px;font-family:var(--cond);font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-.dlg h3{margin:20px 0 8px;font-family:var(--cond);font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.dlg h2{margin:0 0 8px;font-family:var(--cond);font-size:32px;font-weight:700;}
+.dlg h3{margin:20px 0 8px;font-family:var(--cond);font-size:15px;font-weight:600;color:var(--accent)}
 .dlg p,.dlg li{font-size:16px;line-height:1.5;color:#cfd5de}
 .dlg ul{padding-left:20px;margin:6px 0}
 .dlg li{margin-bottom:3px}
@@ -117,7 +114,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 .roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .roletile{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;font-weight:400;padding:8px 12px}
 .roletile svg.big{width:44px;height:42px;flex:none}
-.roletile .nm{font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase}
+.roletile .nm{font-family:var(--cond);font-weight:700;font-size:17px;}
 .roletile .d{font-size:13.5px;color:var(--muted);line-height:1.25}
 .roletile.on{border-color:var(--rc);box-shadow:inset 0 0 0 1px var(--rc);background:#1d2632}
 .roletile:not(.on){opacity:.6}
@@ -127,7 +124,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 .stars{font-size:34px;letter-spacing:8px;color:var(--accent)}
 .stars .off{color:#2b3542}
 
-/* jetons de la station */
+/* jetons du vaisseau */
 .tok{transition:transform .5s cubic-bezier(.4,.1,.2,1)}
 .bob{animation:breathe 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes breathe{from{transform:scale(.96,1.03)}to{transform:scale(1.04,.97)}}
@@ -162,7 +159,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
     <div id="gauge"></div>
     <div class="menu"><button class="small" id="btnRules">Règles</button><button class="small" id="btnNew">Nouvelle partie</button></div>
   </header>
-  <main id="board"><svg id="station" viewBox="0 0 1000 640" aria-label="La station spatiale"></svg></main>
+  <main id="board"><svg id="station" viewBox="-122 -54 1222 744" aria-label="Le vaisseau"></svg></main>
   <aside id="side">
     <div id="prompt" class="box"></div>
     <div id="actions"></div>
@@ -174,8 +171,8 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 
 <div id="setup" class="overlay"><div class="dlg">
   <h2>Gloups</h2>
-  <p>La station spatiale est envahie par les <b>Gloups</b>, des extraterrestres gentils mais très collants.
-  Ensemble, réparez la navette de secours et partez tous avant que la station soit pleine de Gloups !</p>
+  <p>Le vaisseau spatial est envahi par les <b>Gloups</b>, des extraterrestres gentils mais très collants.
+  Ensemble, réparez la navette de secours et partez tous avant que le vaisseau soit plein de Gloups !</p>
   <h3>Combien de joueurs ?</h3>
   <div class="choice" id="chPlayers"></div>
   <p id="soloNote" style="font-size:14.5px;color:#8c97a7;margin:2px 0"></p>
@@ -200,7 +197,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
   <h3>Le but</h3>
   <p>Tout le monde joue ensemble. On gagne si la navette a toutes ses pièces, que <b>tous</b> les astronautes sont dans le Hangar et qu'il n'y a aucun Gloup dans le Hangar.
   On le vérifie quand le dernier astronaute a fini son tour, avant que les Gloups jouent.</p>
-  <p>La jauge (en haut) compte les Gloups dans la station. On perd si elle est pleine à la fin d'une manche. Un Gloup éjecté par le Sas fait baisser la jauge.</p>
+  <p>La jauge (en haut) compte les Gloups dans le vaisseau. On perd si elle est pleine à la fin d'une manche. Un Gloup éjecté par le Sas fait baisser la jauge.</p>
   <h3>Une manche</h3>
   <ul>
     <li><b>1. Les cartes.</b> Il y a une carte de plus que d'astronautes. Le haut d'une carte, c'est ce que fait un astronaute. Le bas, sur fond rayé, c'est ce que font les Gloups si personne ne la prend.</li>
@@ -262,7 +259,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
   <h2 id="endT"></h2>
   <div class="stars" id="endS"></div>
   <p id="endP"></p>
-  <div class="go" style="justify-content:center"><button class="primary" id="btnAgain">Rejouer</button><button id="btnSettings">Changer les réglages</button><button id="btnLook">Voir la station</button></div>
+  <div class="go" style="justify-content:center"><button class="primary" id="btnAgain">Rejouer</button><button id="btnSettings">Changer les réglages</button><button id="btnLook">Voir le vaisseau</button></div>
 </div></div>
 
 <script src="engine.js?v=2026-12-15c"></script>
@@ -285,13 +282,13 @@ const PCOL = { j: '#e6b23c', v: '#4fb07f', b: '#4d84d6' };
 const PNAME = { j: 'câble', v: 'puce', b: 'tuyau' };
 const MW = 205, MH = 170;
 const mx = m => 30 + G.MODS[m].x * 245, my = m => 40 + G.MODS[m].y * 200;
-const COND = "Barlow Condensed,Barlow,sans-serif";
+const COND = "system-ui,-apple-system,Segoe UI,Roboto,sans-serif";
 // Pictogrammes au trait (24×24, couleur courante)
 const ICONS = {
   run:  '<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',
   door: '<path d="M6 21V4h12v17M4 21h16"/><circle cx="14.5" cy="12.5" r=".9" fill="currentColor"/>',
   jet:  '<path d="M12 3l4 6h-8z"/><path d="M10 9v6h4V9M10 19l2 2 2-2M12 15v6"/>',
-  sas:  '<circle cx="9" cy="12" r="6"/><path d="M14 7l7-4M21 3v5M21 3h-5"/>',
+  sas:  '<rect x="3" y="3" width="11" height="18" rx="2"/><circle cx="8.5" cy="12" r="2.5"/><path d="M15 12h7M19 9l3 3-3 3"/>',
   tube: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9M13.5 9l3 3-3 3"/>',
 };
 const icon = (k, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
@@ -355,12 +352,64 @@ function nextGloupXY(view, m, extra = 0) {
 function edgeGeom(e) {
   const [a, b, kind] = G.EDGES[e];
   const A = G.MODS[a], B = G.MODS[b];
-  if (A.y === B.y) { const x1 = mx(a) + MW, x2 = mx(b), cy = my(a) + MH / 2; return { h: true, kind, x1, x2, y1: cy, y2: cy, cx: (x1 + x2) / 2, cy }; }
+  if (A.y === B.y) { const x1 = mx(a) + MW, x2 = mx(b), cy = my(a) + MH - 45; return { h: true, kind, x1, x2, y1: cy, y2: cy, cx: (x1 + x2) / 2, cy }; }
   const cx = mx(a) + MW / 2, y1 = my(a) + MH, y2 = my(b); return { h: false, kind, x1: cx, x2: cx, y1, y2, cx, cy: (y1 + y2) / 2 };
 }
 const doorGlyph = (cx, cy) => `<g transform="translate(${cx - 10} ${cy - 10}) scale(.85)" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">${ICONS.door}</g>`;
 
-/* ---------- station (décor, modules, couloirs, surbrillances) ---------- */
+/* ---------- vaisseau (coque, modules, passages, surbrillances) ---------- */
+function decor(m, x, y) {
+  const L = `fill="none" stroke="#9aa6b6" stroke-opacity=".28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
+  const X = x + MW - 62, Y = y + 44;
+  switch (m) {
+    case 1: return `<rect x="${X - 8}" y="${Y}" width="52" height="30" rx="3" ${L}/><path d="M${X - 2} ${Y + 20}l10 -8 8 5 12 -10" ${L}/>`;
+    case 2: return `<path d="M${X + 4} ${Y}v14l-9 18h26l-9 -18v-14M${X + 30} ${Y + 4}v28h10v-28" ${L}/>`;
+    case 3: return `<rect x="${X - 6}" y="${Y}" width="50" height="34" rx="3" ${L}/><path d="M${X + 2} ${Y + 24}q8 -14 16 0t16 0" ${L}/>`;
+    case 4: return `<path d="M${X - 4} ${Y}h52M${X + 6} ${Y}v14M${X + 22} ${Y}v20M${X + 38} ${Y}v10" ${L}/>`;
+    case 5: return `<circle cx="${X + 22}" cy="${Y + 18}" r="18" ${L}/><circle cx="${X + 22}" cy="${Y + 18}" r="11" ${L}/>`;
+    case 6: return `<path d="M${X - 6} ${Y + 18}h50M${X} ${Y + 18}v18M${X + 38} ${Y + 18}v18" ${L}/>`;
+    case 7: return `<path d="M${X - 8} ${Y + 4}h52v12h-52zM${X - 8} ${Y + 28}h52M${X - 8} ${Y}v36M${X + 44} ${Y}v36" ${L}/>`;
+    case 8: return `<path d="M${X} ${Y + 34}h40M${X + 8} ${Y + 34}c-8 -14 0 -24 0 -24c4 8 6 16 0 24M${X + 22} ${Y + 34}c0 -18 10 -26 10 -26c2 12 -2 20 -10 26" ${L}/>`;
+    case 9: return `<path d="M${X} ${Y + 6}h18l-3 28h-12zM${X + 24} ${Y + 6}h18l-3 28h-12z" ${L}/>`;
+    case 10: return `<path d="M${X - 6} ${Y + 10}h26v26h-26zM${X + 20} ${Y + 18}h22v18h-22z" ${L}/>`;
+    default: return '';
+  }
+}
+// étoiles fixes (pseudo-hasard reproductible)
+const STARS = (() => { let h = ''; for (let i = 0; i < 90; i++) {
+  const x = -122 + (i * 397.3 + 31) % 1222, y = -54 + (i * 211.7 + 13) % 744, r = i % 7 === 0 ? 1.6 : (i % 3 === 0 ? 1.1 : .7);
+  h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#d9e2ee" opacity="${(.25 + (i % 5) * .12).toFixed(2)}"/>`; } return h; })();
+function hullSvg() {
+  let h = STARS;
+  // tuyères à l'arrière, une par pont
+  h += `<rect x="986" y="70" width="30" height="510" rx="6" fill="url(#hullDark)"/>`;
+  for (const cy of [125, 325, 525]) h += `<path d="M1014 ${cy - 30} L1080 ${cy - 48} L1080 ${cy + 48} L1014 ${cy + 30}Z" fill="url(#nozzle)" stroke="#11151b" stroke-width="1.5"/>`
+    + `<ellipse cx="1080" cy="${cy}" rx="7" ry="48" fill="#0b0e12" stroke="#5c6675" stroke-width="1.5"/><ellipse cx="1082" cy="${cy}" rx="5" ry="38" fill="url(#glow)"/>`;
+  for (const sg of [1, -1]) { const y0 = sg > 0 ? 14 : 636, y1 = sg > 0 ? -30 : 680;
+    h += `<path d="M830 ${y0} L948 ${y0} L1012 ${y1} L962 ${y1} Z" fill="url(#hullDark)" stroke="#0a0d11" stroke-width="1.5"/><path d="M900 ${y0} L985 ${y1}" stroke="#6b7685" stroke-opacity=".5" stroke-width="1.5"/>`; }
+  // antenne sur le toit, au-dessus du module Antenne
+  h += `<rect x="787" y="0" width="36" height="14" rx="3" fill="url(#hullDark)"/><line x1="805" y1="2" x2="805" y2="-18" stroke="#6b7685" stroke-width="4"/>`
+    + `<g transform="rotate(-20 880 -24)"><path d="M846 -24 A34 12 0 0 0 914 -24 Z" fill="url(#hullLight)" stroke="#11151b" stroke-width="1.2"/><line x1="880" y1="-24" x2="880" y2="-46" stroke="#8b96a5" stroke-width="2"/><circle cx="880" cy="-47" r="3" fill="#e5484d"/></g>`;
+  // coque
+  const HULL = 'M70 12 H950 Q992 12 992 54 V596 Q992 638 950 638 H70 C-40 638 -70 470 -108 325 C-70 180 -40 12 70 12Z';
+  h += `<path d="${HULL}" fill="url(#hull)" stroke="#0a0d11" stroke-width="2"/>`;
+  h += `<path d="M60 15 H950 Q988 15 989 52" fill="none" stroke="#9aa6b5" stroke-opacity=".35" stroke-width="1.5"/>`;
+  h += `<path d="M58 22 C-20 26 -54 180 -82 325 C-54 470 -20 624 58 628" fill="none" stroke="#0a0d11" stroke-opacity=".45" stroke-width="1.5"/>`;
+  for (const x of [255, 500, 745]) h += `<path d="M${x} 13V27M${x} 623V637" stroke="#0a0d11" stroke-opacity=".5" stroke-width="1.5"/>`;
+  // nez vitré devant l'Observatoire
+  h += `<path d="M22 46 L22 206 L-46 206 C-44 140 -22 76 8 50 Z" fill="url(#glass)" stroke="#0a0d11" stroke-width="2"/>`
+    + `<path d="M-8 72 L-30 190 M2 58 L-16 160" stroke="#ffffff" stroke-opacity=".10" stroke-width="5" stroke-linecap="round"/>`
+    + `<path d="M22 126 H-36" stroke="#0a0d11" stroke-width="2.5"/><circle cx="-6" cy="96" r=".9" fill="#fff"/><circle cx="4" cy="162" r="1.1" fill="#fff"/><circle cx="-24" cy="176" r=".8" fill="#fff"/>`;
+  // trappe de soute sous le Hangar
+  h += `<rect x="782" y="625" width="170" height="9" rx="2" fill="url(#hz)" opacity=".8"/>`;
+  // feux de position
+  h += `<circle cx="-88" cy="325" r="4" fill="#e5484d" opacity=".8"/><circle cx="975" cy="20" r="3" fill="#4fb07f" opacity=".8"/><circle cx="975" cy="630" r="3" fill="#4fb07f" opacity=".8"/>`;
+  // intérieur en coupe : structure sombre entre les modules
+  h += `<rect x="22" y="28" width="958" height="594" rx="12" fill="#141a22" stroke="#0a0d11" stroke-width="2"/>`;
+  for (const y of [222, 422]) h += `<line x1="26" y1="${y + 3}" x2="976" y2="${y + 3}" stroke="#262f3b" stroke-width="3"/><line x1="26" y1="${y + 12}" x2="976" y2="${y + 12}" stroke="#2c3644" stroke-width="5"/>`;
+  for (const x of [255, 500, 745]) h += `<line x1="${x - 8}" y1="32" x2="${x - 8}" y2="618" stroke="#222a35" stroke-width="2"/><line x1="${x + 8}" y1="32" x2="${x + 8}" y2="618" stroke="#222a35" stroke-width="2"/>`;
+  return h;
+}
 function renderStatic() {
   const svg = $('station');
   const live = s.phase === 'act' && s.act && !ui.busy;
@@ -369,56 +418,63 @@ function renderStatic() {
   const opens = live && ui.mode === 'open' ? G.openOptions(s) : [];
   const oldest = live && ui.mode === 'door' ? G.oldestDoorIfFull(s) : null;
   let h = GRAD + `<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#15181d"/><rect width="4" height="8" fill="#d9952f"/></pattern>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".03" stroke-width="1"/></pattern>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6574"/><stop offset=".45" stop-color="#3d4652"/><stop offset="1" stop-color="#232930"/></linearGradient>
+    <linearGradient id="hullDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a424d"/><stop offset="1" stop-color="#1e242b"/></linearGradient>
+    <linearGradient id="hullLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d98a6"/><stop offset="1" stop-color="#4a5360"/></linearGradient>
+    <linearGradient id="nozzle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3038"/><stop offset=".35" stop-color="#58616d"/><stop offset="1" stop-color="#1d2228"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35c" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4466"/><stop offset="1" stop-color="#0b1a2a"/></linearGradient>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303d"/><stop offset="1" stop-color="#1b222c"/></linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeaf2" stop-opacity=".09"/><stop offset="1" stop-color="#dfeaf2" stop-opacity="0"/></linearGradient>
     <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e5484d"/></marker></defs>`;
-  // coque : cadre fin avec repères d'angle
-  h += `<rect x="10" y="18" width="980" height="604" rx="14" fill="#10151c" stroke="#232c38" stroke-width="2"/><rect x="10" y="18" width="980" height="604" rx="14" fill="url(#grid)"/>`;
-  for (const [cx, cy, dx, dy] of [[10, 18, 1, 1], [990, 18, -1, 1], [10, 622, 1, -1], [990, 622, -1, -1]])
-    h += `<path d="M${cx + dx * 4} ${cy + dy * 26}V${cy + dy * 4}H${cx + dx * 26}" fill="none" stroke="#4a5668" stroke-width="2"/>`;
-  // couloirs
-  G.EDGES.forEach((_, e) => {
-    const g = edgeGeom(e);
-    if (g.h) h += `<rect x="${g.x1 - 4}" y="${g.cy - 15}" width="${g.x2 - g.x1 + 8}" height="30" fill="#1c242f" stroke="#344052" stroke-width="1.5"/><line x1="${g.x1}" y1="${g.cy}" x2="${g.x2}" y2="${g.cy}" stroke="#3d4a5d" stroke-width="1" stroke-dasharray="4 4"/>`;
-    else if (g.kind === 'a') h += `<rect x="${g.cx - 20}" y="${g.y1 - 4}" width="40" height="${g.y2 - g.y1 + 8}" fill="#1c242f" stroke="#344052" stroke-width="1.5"/><line x1="${g.cx - 10}" y1="${g.y1}" x2="${g.cx - 10}" y2="${g.y2}" stroke="#4a586c" stroke-width="2"/><line x1="${g.cx + 10}" y1="${g.y1}" x2="${g.cx + 10}" y2="${g.y2}" stroke="#4a586c" stroke-width="2"/><rect x="${g.cx - 7}" y="${g.cy - 6}" width="14" height="12" rx="1" fill="#3a475a"/>`;
-    else { h += `<rect x="${g.cx - 16}" y="${g.y1 - 4}" width="32" height="${g.y2 - g.y1 + 8}" fill="#141a22" stroke="#2c3646" stroke-width="1.5"/><line x1="${g.cx - 9}" y1="${g.y1}" x2="${g.cx - 9}" y2="${g.y2}" stroke="#5a687c" stroke-width="2"/><line x1="${g.cx + 9}" y1="${g.y1}" x2="${g.cx + 9}" y2="${g.y2}" stroke="#5a687c" stroke-width="2"/>`;
-      for (let y = g.y1 + 6; y < g.y2; y += 9) h += `<line x1="${g.cx - 9}" y1="${y}" x2="${g.cx + 9}" y2="${y}" stroke="#5a687c" stroke-width="1.6"/>`; }
-  });
+  h += hullSvg();
   // modules
   G.MODS.forEach((M, m) => {
-    const x = mx(m), y = my(m), code = 'ABC'[M.y] + (M.x + 1);
-    h += `<g data-m="${m}"><rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx="8" fill="#1a222d" stroke="#3a475a" stroke-width="1.5"/>`
-      + `<rect x="${x}" y="${y}" width="${MW}" height="34" rx="8" fill="#212b38"/><rect x="${x}" y="${y + 26}" width="${MW}" height="8" fill="#212b38"/>`
-      + `<line x1="${x}" y1="${y + 34}" x2="${x + MW}" y2="${y + 34}" stroke="#3a475a" stroke-width="1"/>`
-      + `<text x="${x + 12}" y="${y + 23}" font-size="16" font-weight="600" letter-spacing="1.4" fill="#c9d1dc" font-family="${COND}">${M.n.toUpperCase()}</text>`
-      + `<text x="${x + MW - 10}" y="${y + MH - 8}" font-size="11" letter-spacing="1" text-anchor="end" fill="#4d5a6c" font-family="${COND}">${code}</text>`;
-    if (M.src) h += `<g transform="translate(${x + MW - 20} ${y + 17})"><rect x="-12" y="-12" width="24" height="24" rx="4" fill="#141a22" stroke="${PCOL[M.src]}" stroke-width="1.5"/><g transform="scale(.8)">${pieceShape(M.src)}</g></g>`;
-    if (M.vent) { h += `<g transform="translate(${x + MW - 34} ${y + 7})"><rect width="26" height="20" rx="3" fill="#1a1426" stroke="#8a62c4" stroke-width="1.5"/>`;
+    const x = mx(m), y = my(m), c = x + MW / 2;
+    h += `<g data-m="${m}"><rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx="4" fill="url(#room)" stroke="#3a4656" stroke-width="1.5"/>`
+      + `<path d="M${c - 36} ${y + 7}L${c + 36} ${y + 7}L${c + 86} ${y + MH - 11}L${c - 86} ${y + MH - 11}Z" fill="url(#cone)"/>`
+      + `<rect x="${c - 36}" y="${y + 3}" width="72" height="4" rx="2" fill="#cfe1ec" opacity=".5"/>`
+      + `<line x1="${x + MW / 3}" y1="${y + 10}" x2="${x + MW / 3}" y2="${y + MH - 12}" stroke="#ffffff" stroke-opacity=".035" stroke-width="1.5"/><line x1="${x + 2 * MW / 3}" y1="${y + 10}" x2="${x + 2 * MW / 3}" y2="${y + MH - 12}" stroke="#ffffff" stroke-opacity=".035" stroke-width="1.5"/>`
+      + decor(m, x, y)
+      + `<rect x="${x + 1}" y="${y + MH - 10}" width="${MW - 2}" height="9" fill="#2c3541"/><line x1="${x + 1}" y1="${y + MH - 10}" x2="${x + MW - 1}" y2="${y + MH - 10}" stroke="#4b5768" stroke-width="1.5"/>`
+      + `<rect x="${x + 8}" y="${y + 9}" width="${M.n.length * 8.4 + 18}" height="25" rx="4" fill="#0f141b" fill-opacity=".85" stroke="#364253"/>`
+      + `<text x="${x + 17}" y="${y + 27}" font-size="15" font-weight="600" fill="#d3dae3" font-family="${COND}">${M.n}</text>`;
+    if (M.src) h += `<g transform="translate(${x + MW - 22} ${y + 21})"><rect x="-12" y="-12" width="24" height="24" rx="4" fill="#0f141b" stroke="${PCOL[M.src]}" stroke-width="1.5"/><g transform="scale(.8)">${pieceShape(M.src)}</g></g>`;
+    if (M.vent) { h += `<g transform="translate(${x + MW - 36} ${y + 11})"><rect width="26" height="20" rx="3" fill="#1a1426" stroke="#8a62c4" stroke-width="1.5"/>`;
       for (let i = 0; i < 4; i++) h += `<line x1="4" y1="${4.5 + i * 3.8}" x2="22" y2="${4.5 + i * 3.8}" stroke="#8a62c4" stroke-width="1.3"/>`; h += `</g>`; }
-    if (m === G.START) h += `<text x="${x + MW - 12}" y="${y + 23}" font-size="12" letter-spacing="1.2" text-anchor="end" fill="${'#8c97a7'}" font-family="${COND}">DÉPART</text>`;
+    if (m === G.START) h += `<text x="${x + MW - 12}" y="${y + 27}" font-size="13" text-anchor="end" fill="#8c97a7" font-family="${COND}">départ</text>`;
     if (m === G.HANGAR) h += shuttleDecor(x + 120, y + 92);
     h += `</g>`;
   });
+  // passages : portes à hauteur d'homme entre modules, trappes dans les ponts
+  G.EDGES.forEach((_, e) => {
+    const g = edgeGeom(e);
+    if (g.h) h += `<rect x="${g.x1 - 2}" y="${g.cy - 35}" width="${g.x2 - g.x1 + 4}" height="70" fill="#1f2731"/><rect x="${g.x1 - 2}" y="${g.cy + 25}" width="${g.x2 - g.x1 + 4}" height="9" fill="#2c3541"/>`
+      + `<path d="M${g.x1 - 2} ${g.cy + 25}H${g.x2 + 2}" stroke="#4b5768" stroke-width="1.5"/><path d="M${g.x1} ${g.cy + 34}V${g.cy - 35}H${g.x2}V${g.cy + 34}" fill="none" stroke="#3a4656" stroke-width="2"/>`;
+    else if (g.kind === 'a') h += `<rect x="${g.cx - 20}" y="${g.y1 - 10}" width="40" height="${g.y2 - g.y1 + 12}" fill="#1f2731" stroke="#3a4656" stroke-width="1.5"/><line x1="${g.cx - 12}" y1="${g.y1 - 10}" x2="${g.cx - 12}" y2="${g.y2 + 2}" stroke="#56637a" stroke-width="2"/><line x1="${g.cx + 12}" y1="${g.y1 - 10}" x2="${g.cx + 12}" y2="${g.y2 + 2}" stroke="#56637a" stroke-width="2"/><rect x="${g.cx - 9}" y="${g.cy - 5}" width="18" height="10" rx="1" fill="#45526a"/>`;
+    else { h += `<rect x="${g.cx - 16}" y="${g.y1 - 10}" width="32" height="${g.y2 - g.y1 + 12}" fill="#1f2731" stroke="#3a4656" stroke-width="1.5"/><line x1="${g.cx - 9}" y1="${g.y1 - 10}" x2="${g.cx - 9}" y2="${g.y2 + 14}" stroke="#6a778b" stroke-width="2"/><line x1="${g.cx + 9}" y1="${g.y1 - 10}" x2="${g.cx + 9}" y2="${g.y2 + 14}" stroke="#6a778b" stroke-width="2"/>`;
+      for (let y = g.y1 - 4; y < g.y2 + 14; y += 8) h += `<line x1="${g.cx - 9}" y1="${y}" x2="${g.cx + 9}" y2="${y}" stroke="#6a778b" stroke-width="1.6"/>`; }
+  });
   // pièces posées par terre
   s.floor.forEach((f, m) => f.forEach((p, k) => {
-    h += `<g transform="translate(${mx(m) + 22 + k * 24} ${my(m) + MH - 16})"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#10151c" stroke="#3a475a" stroke-width="1"/>${pieceShape(p)}</g>`;
+    h += `<g transform="translate(${mx(m) + 22 + k * 24} ${my(m) + MH - 22})"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#10151c" stroke="#3a475a" stroke-width="1"/>${pieceShape(p)}</g>`;
   }));
   // portes fermées
   const openable = live && !ui.mode ? G.openOptions(s) : [];
   for (const e of (ui.view ? ui.view.doors : s.doors)) {
     const g = edgeGeom(e);
-    h += `<g data-door="${e}"><rect x="${g.cx - 24}" y="${g.cy - 24}" width="48" height="48" fill="transparent"/>`
-      + (g.h ? `<rect x="${g.cx - 6}" y="${g.cy - 22}" width="12" height="44" rx="1.5" fill="url(#hz)" stroke="#0c1016" stroke-width="1.5"/>`
+    h += `<g data-door="${e}"><rect x="${g.cx - 26}" y="${g.cy - 34}" width="52" height="68" fill="transparent"/>`
+      + (g.h ? `<rect x="${g.cx - 7}" y="${g.cy - 34}" width="14" height="59" rx="1.5" fill="url(#hz)" stroke="#0c1016" stroke-width="1.5"/>`
              : `<rect x="${g.cx - 26}" y="${g.cy - 6}" width="52" height="12" rx="1.5" fill="url(#hz)" stroke="#0c1016" stroke-width="1.5"/>`);
-    // porte que l'astronaute actif peut rouvrir : liseré vert et étiquette, on la touche directement
-    if (openable.indexOf(e) >= 0) h += `<rect class="pulse" x="${g.cx - 28}" y="${g.cy - 28}" width="56" height="56" rx="8" fill="none" stroke="#4fb07f" stroke-width="2"/>`
-      + `<text x="${g.cx}" y="${g.cy + 42}" font-size="12" letter-spacing="1" text-anchor="middle" fill="#4fb07f" font-family="${COND}">OUVRIR</text>`;
+    if (openable.indexOf(e) >= 0) h += `<rect class="pulse" x="${g.cx - 28}" y="${g.cy - 36}" width="56" height="72" rx="8" fill="none" stroke="#4fb07f" stroke-width="2"/>`
+      + `<text x="${g.cx}" y="${g.cy + 52}" font-size="13" font-weight="600" text-anchor="middle" fill="#4fb07f" font-family="${COND}">ouvrir</text>`;
     h += `</g>`;
   }
   // surbrillances
-  for (const m of targets) h += `<rect data-m="${m}" class="pulse" x="${mx(m) - 3}" y="${my(m) - 3}" width="${MW + 6}" height="${MH + 6}" rx="10" fill="#5bc0d31a" stroke="#5bc0d3" stroke-width="3"/>`;
+  for (const m of targets) h += `<rect data-m="${m}" class="pulse" x="${mx(m) - 3}" y="${my(m) - 3}" width="${MW + 6}" height="${MH + 6}" rx="7" fill="#5bc0d31a" stroke="#5bc0d3" stroke-width="3"/>`;
   if (oldest != null) { const g = edgeGeom(oldest);
     h += `<g><rect class="pulse" x="${g.cx - 30}" y="${g.cy - 30}" width="60" height="60" rx="8" fill="none" stroke="#f0a33a" stroke-width="2.5" stroke-dasharray="6 4"/>`
-      + `<text x="${g.cx}" y="${g.cy - 36}" font-size="13" letter-spacing="1" text-anchor="middle" fill="#f0a33a" font-family="${COND}">SE ROUVRIRA</text></g>`; }
+      + `<text x="${g.cx}" y="${g.cy - 36}" font-size="13" font-weight="600" text-anchor="middle" fill="#f0a33a" font-family="${COND}">se rouvrira</text></g>`; }
   for (const e of opens) { const g = edgeGeom(e);
     h += `<g data-e="${e}"><rect class="pulse" x="${g.cx - 30}" y="${g.cy - 30}" width="60" height="60" rx="8" fill="#4fb07f33" stroke="#4fb07f" stroke-width="2.5"/></g>`; }
   for (const e of doors) { const g = edgeGeom(e);
@@ -432,7 +488,7 @@ function shuttleDecor(cx, cy) {
     + `<path d="M-58 10 L-50 -12 Q-10 -26 34 -16 Q58 -8 62 4 Q40 14 -58 14Z" fill="#202a36"/>`
     + `<path d="M-50 -12 L-62 -24 L-40 -15 M-58 14 L-66 24 L-44 14"/><path d="M14 -14 Q30 -10 38 -2 L18 -2Z" fill="#2c3a4a"/>`
     + `<line x1="-36" y1="0" x2="4" y2="0" stroke-dasharray="3 3"/></g>`
-    + `<text x="${cx}" y="${cy + 48}" font-size="16" font-weight="600" letter-spacing="1" text-anchor="middle" fill="${got === need ? '#4fb07f' : '#8c97a7'}" font-family="${COND}">NAVETTE ${got} / ${need}</text>`;
+    + `<text x="${cx}" y="${cy + 48}" font-size="15" font-weight="600" text-anchor="middle" fill="${got === need ? '#4fb07f' : '#8c97a7'}" font-family="${COND}">Navette ${got} / ${need}</text>`;
 }
 
 /* ---------- jetons (astronautes et Gloups), animés ---------- */
@@ -612,13 +668,13 @@ function renderSide() {
     const all = G.allAssigned(s);
     const c = captain();
     if (!all) p = `Donnez une carte à chaque rôle : sous chaque carte, touchez le rôle qui la prend. La carte qui reste ira aux Gloups.
-      <span class="hint">Touchez une carte pour voir sur la station ce que feraient les Gloups si on la leur laissait.${c >= 0 ? ` En cas de désaccord, ${nameHtml(c)} (Capitaine) décide.` : ''}</span>`;
+      <span class="hint">Touchez une carte pour voir sur le vaisseau ce que feraient les Gloups si on la leur laissait.${c >= 0 ? ` En cas de désaccord, ${nameHtml(c)} (Capitaine) décide.` : ''}</span>`;
     else p = `La carte qui reste est <b>pour les Gloups</b> : les flèches rouges montrent ce qu'ils feront à la fin de la manche.
       <span class="hint">Pour changer, touchez une autre carte. Prêts ?</span>`;
     if (ui.last) p += `<span class="ev">${ui.last}</span>`;
     if (all) acts = `<button class="primary" data-do="go">Valider les cartes</button>`;
   } else if (s.phase === 'act' && !s.act) {
-    p = `Touchez un astronaute qui n'a pas encore joué (sur la station ou dans la liste).<span class="hint">Les flèches rouges en pointillés montrent ce que feront les Gloups à la fin de la manche.</span>`;
+    p = `Touchez un astronaute qui n'a pas encore joué (sur le vaisseau ou dans la liste).<span class="hint">Les flèches rouges en pointillés montrent ce que feront les Gloups à la fin de la manche.</span>`;
     if (!s.done.some(Boolean)) acts = `<button class="warn" data-do="back">Revenir aux cartes</button>`;
   } else if (s.phase === 'act') {
     const A = s.act, a = A.a, card = TOPTXT[s.cards[s.row[s.assign[a]]].top];
@@ -715,11 +771,11 @@ function showEnd() {
   if (win) {
     const free = s.max - s.gl.length, st = free >= Math.ceil(s.max * .4) ? 3 : free >= 2 ? 2 : 1;
     $('endS').innerHTML = [0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}">★</span>`).join('');
-    $('endP').textContent = `Tout l'équipage a quitté la station en ${s.manche} manches, avec ${s.gl.length} Gloups à bord. Bravo !`;
+    $('endP').textContent = `Tout l'équipage a quitté le vaisseau en ${s.manche} manches, avec ${s.gl.length} Gloups à bord. Bravo !`;
   } else {
     $('endS').innerHTML = '';
     const r = G.remaining(s).length;
-    $('endP').textContent = `La station est pleine de Gloups (${s.gl.length}). ` + (r ? `Il manquait encore ${r} pièce${r > 1 ? 's' : ''} à la navette.` : 'La navette était prête : il fallait encore rejoindre le Hangar !') + ' On réessaie ?';
+    $('endP').textContent = `Le vaisseau est plein de Gloups (${s.gl.length}). ` + (r ? `Il manquait encore ${r} pièce${r > 1 ? 's' : ''} à la navette.` : 'La navette était prête : il fallait encore rejoindre le Hangar !') + ' On réessaie ?';
   }
   $('end').classList.add('on');
 }
