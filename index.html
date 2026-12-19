@@ -30,6 +30,8 @@ button.small{font-size:14.5px;min-height:38px;padding:6px 11px}
 #app{display:grid;height:100dvh;grid-template-columns:1fr 316px;grid-template-rows:auto 1fr auto;
   grid-template-areas:"head head" "board side" "cards side";gap:10px;padding:10px 12px}
 header{grid-area:head;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.home{font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 9px;border-radius:3px}
+.home:hover,.home:focus-visible{color:var(--ink);border-color:var(--line2)}
 h1{margin:0;font-family:var(--cond);font-size:28px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ink)}
 h1 span{color:var(--gl)}
 #info{font-size:15px;color:var(--muted);font-family:var(--cond);letter-spacing:.6px;text-transform:uppercase}
@@ -154,6 +156,7 @@ svg.pc{width:19px;height:19px;vertical-align:middle}
 <body>
 <div id="app">
   <header>
+    <a class="home" href="https://mkowalsk.github.io/jeux/" title="Tous les jeux">← Jeux</a>
     <h1>Gloups<span>.</span></h1>
     <div id="info"></div>
     <div id="gauge"></div>
